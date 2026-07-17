@@ -1,86 +1,77 @@
-# ROAD-ACCIDENTS-PREDICTION-AND-CLASSIFICATION
-Final Year Project on Road Accident Prediction using user's Location,weather conditions by applying machine Learning concepts.
+# RoadSense AI: Intelligent Road Safety Analytics Platform
 
-# DataSet
-https://github.com/abdulwahed786/final-yr-projectqA
+RoadSense AI is a next-generation predictive traffic intelligence system that transforms reactive traffic accident analysis into a proactive, preventative road safety dashboard. By leveraging spatial density clustering, machine learning, and explainable AI models, RoadSense AI helps municipal authorities and citizens detect danger areas, predict accident risks under custom weather/light conditions, and understand the underlying feature contributions.
 
-# To Run 
-` python main.py `
+---
 
-# ML algorithms 
-<p align="center">
-  <img width="460" height="300" src="https://user-images.githubusercontent.com/29819481/67921930-4c64fe80-fbcf-11e9-9b87-c3225daad396.png">
-</p>
+## 🚀 Key Features
 
-# VM 
-<p align="center">
-  <img width="460" height="300" src="https://user-images.githubusercontent.com/29819481/67922038-8a622280-fbcf-11e9-828a-22fb0abd35b1.png">
-</p>
+* **3D Spatial Hotspot Detection (DBSCAN)**: Grouping geographical lat/lon accident coordinates into clusters of High, Medium, and Low risk density, mapped using 3D PyDeck Hexagon overlays.
+* **Intelligent Risk Scoring Engine**: Calculates a probability-weighted safety risk index (0–100) using trained machine learning models (comparing Logistic Regression, Decision Tree, Random Forest, and XGBoost).
+* **Explainable AI (SHAP Contributions)**: Provides direct insights into why a prediction was made, highlighting which parameters (e.g. speed limit, weather, lighting) contributed positively or negatively to the computed risk margin.
+* **Cinematic Dark-Mode Command Center**: A professional Streamlit dashboard featuring glassmorphism layout cards, neon accents, and interactive filtering.
 
-Fig 4.6 Azure VM page
+---
 
-Virtual Machine deployed on Azure.
+## 📁 System Architecture
 
-We have chosen Random Forest as our model as it has the highest accuracy (86.86%).
+```text
+RoadSense-AI/
+├── dashboard/               # Streamlit application
+│   └── app.py               # Main UI and visualization scripts
+├── data/                    # Datasets (git-ignored)
+│   ├── Accidents.csv        # Accidents dataset
+│   ├── Vehicles.csv         # Vehicles dataset
+│   └── Casualties.csv       # Casualties dataset
+├── models/                  # Saved serializations
+│   └── risk_model.pkl       # Best ML classifier serialization
+├── notebooks/               # Jupyter notebooks for exploration
+│   ├── 01_data_analysis.ipynb
+│   └── final-1.ipynb        # Sanitized training notebook
+├── src/                     # Source package
+│   ├── __init__.py
+│   ├── preprocessing.py     # Data pipeline and feature engineering
+│   ├── hotspot_detection.py # DBSCAN clustering and risk mapping
+│   ├── train.py             # ML model selection and training
+│   └── explainability.py    # SHAP and local deviation explanations
+├── test_pipeline.py         # Entry-point pipeline validator
+├── requirements.txt         # Project requirements
+└── README.md                # Project documentation
+```
 
-Input taken from user is sent to the backend flask server which feeds the parameters to the ML model and returns the result. It also sends a message to the police to take preventive measures.
+---
 
-**RESULTS AND DISCUSSIONS**
+## 🛠️ Getting Started
 
+### 1. Install Dependencies
+Run the package manager setup from the workspace root:
+```bash
+pip install -r requirements.txt
+```
 
-**Figure 4.1** User page
+### 2. Preprocess and Verify Data
+To run the automated validation pipeline and check CSV formatting:
+```bash
+python test_pipeline.py
+```
 
-<p align="center">
-  <img width="460" height="300" src="https://user-images.githubusercontent.com/29819481/67922275-56d3c800-fbd0-11e9-969c-ce6452b6d6a6.png">
-</p>
+### 3. Compare Models & Train
+Run the model selector script to train the classifiers, log metrics, and export the best model to the `/models` directory:
+```bash
+python src/train.py
+```
 
-The above figure 4.1 shows the home page of the web app. The web domain is secured with HTTPS wich has been obtained from the certificate authority for secure data transfer and to be able to use the Geolocation API. Displays the data owner login web page, which allows data owner to login and also to register, if the user does not have existing account.
+### 4. Deploy the Dashboard
+Launch the cinematic Streamlit application:
+```bash
+streamlit run dashboard/app.py
+```
 
+---
 
-**Figure 4.2** User Location by GPS
+## 🛡️ Preventative Safety Mindset
 
-<p align="center">
-  <img width="460" height="300" src="https://user-images.githubusercontent.com/29819481/67922304-681cd480-fbd0-11e9-8eb5-d8649e4d995c.png">
-</p>
-
-shows that when user clicks on update coordinates button, the web page requests the browser to take user coordinates. In the backend flask module, GeoLocation API is used to get location of the user. Ajax is used to update the latitude and longitude of the user in the web page.
-
-The coordinates are sent to the OpenWeatherMap Api in the backend for the weather details. From the response we extract the details we require such as weather , road and light conditions.
-
-Day of the week is updated with the getDate function of javascript.
-
-**Figure 4.9** User input for other parameters
-
-<p align="center">
-  <img width="460" height="300" src="https://user-images.githubusercontent.com/29819481/67922808-e3cb5100-fbd1-11e9-9497-850fcf4061e0.png">
-</p>
-
-Figure 4.9shows the input for parameters taken from users. These include the vehicle type, age gender and speed limit.
-
-**Figure 4.10** Output Predicted
-
-<p align="center">
-  <img width="460" height="300" src="https://user-images.githubusercontent.com/29819481/67922809-e463e780-fbd1-11e9-8eba-062a6662970c.png">
-</p>
-
-Figure 4.10shows all the data of the user. When the user clicks on Predict, that data is sent to the backend from where it is feeded into our chosen machine learning algorithm which is Random Forest. The output predicted is on the following basis of severity as 1- Fatal, 2- Severe, 3-Slight.
-
-**Figure 4.11** Click on sms button
-
-<p align="center">
-  <img width="460" height="300" src="https://user-images.githubusercontent.com/29819481/67922806-e3cb5100-fbd1-11e9-884e-a89ef1bd4931.png">
-</p>
-
-In this Figure 4.11 an sms is sent to the police with location details and severity.  The TextLocal Api gives us 10 free messages to be sent every day.
-
-**Figure 4.12** Map
-
-<p align="center">
-  <img width="460" height="300" src="https://user-images.githubusercontent.com/29819481/67922828-ecbc2280-fbd1-11e9-995b-1a9be5e3095c.png">
-</p>
-
-In the Figure 4.12 This web page displays an interactive heat map for users. Darker points mean greater severity. The gmaps api is used to plot on google maps.
-
-<p align="center">
-  <img width="460" height="300" src="https://user-images.githubusercontent.com/29819481/67922828-ecbc2280-fbd1-11e9-995b-1a9be5e3095c.png">
-</p>
+RoadSense AI shifts safety policy from **mitigation** to **prevention**:
+* **Predictive Simulation**: Safety planners can simulate high-risk environments (e.g., heavy rain + night + highway speeds) to anticipate severity index hikes and dispatch patrols.
+* **Hotspot Mitigation**: Identified DBSCAN high-density zones indicate structural road layout changes (e.g. requiring a roundabout, traffic signals, or speed breakers) rather than driver errors alone.
+* **AI Transparency**: Explainable feature deviation reports justify policy adjustments, speed limit reductions, and safety audits with data-backed reasoning.
