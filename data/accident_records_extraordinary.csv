@@ -1,0 +1,428 @@
+State,City,Time,Weather,Road Type,Road Condition,Lighting,Traffic Control,Speed Limit,Driver Age,Driver Gender,License Status,Location Details
+Jammu and Kashmir,Unknown,1:46,Hazy,National Highway,Wet,Dark,Signs,61,66,Male,None,Curve
+Uttar Pradesh,Lucknow,21:30,Hazy,Urban Road,Dry,Dusk,Signs,92,60,Male,None,Straight Road
+Chhattisgarh,Unknown,5:37,Foggy,National Highway,Under Construction,Dawn,Signs,120,26,Female,None,Bridge
+Uttar Pradesh,Lucknow,0:31,Rainy,State Highway,Dry,Dark,Signals,76,34,Female,Valid,Straight Road
+Sikkim,Unknown,11:21,Foggy,Urban Road,Wet,Dusk,Signs,115,30,Male,None,Intersection
+Meghalaya,Unknown,8:4,Stormy,Village Road,Dry,Daylight,Police Checkpost,48,44,Male,Expired,Bridge
+Sikkim,Unknown,18:55,Foggy,Urban Road,Under Construction,Dusk,Police Checkpost,111,48,Female,None,Straight Road
+Himachal Pradesh,Unknown,11:40,Clear,State Highway,Damaged,Dark,Police Checkpost,62,42,Female,Valid,Curve
+Rajasthan,Jodhpur,8:26,Clear,Urban Road,Damaged,Dawn,Signs,35,53,Male,Valid,Straight Road
+Rajasthan,Jodhpur,2:1,Foggy,State Highway,Under Construction,Dark,Signs,110,50,Female,None,Straight Road
+Himachal Pradesh,Unknown,22:25,Hazy,National Highway,Dry,Dusk,Signals,35,49,Female,None,Straight Road
+Uttar Pradesh,Kanpur,16:49,Clear,National Highway,Wet,Dusk,None,46,41,Male,Valid,Curve
+Assam,Unknown,23:22,Hazy,Village Road,Under Construction,Daylight,Signs,46,55,Female,None,Straight Road
+Bihar,Unknown,6:47,Foggy,State Highway,Wet,Dusk,Signals,98,44,Female,Valid,Bridge
+Telangana,Unknown,18:57,Foggy,National Highway,Wet,Dawn,Police Checkpost,47,54,Male,Valid,Intersection
+Arunachal Pradesh,Unknown,12:6,Stormy,State Highway,Under Construction,Dusk,Signals,60,44,Female,None,Curve
+Andhra Pradesh,Tirupati,12:47,Rainy,Village Road,Damaged,Dark,Signs,90,51,Female,Valid,Curve
+Karnataka,Bangalore,18:59,Hazy,Village Road,Wet,Dark,Signs,114,51,Female,Expired,Intersection
+Sikkim,Unknown,10:51,Rainy,National Highway,Under Construction,Dawn,Signs,80,55,Male,Valid,Bridge
+Chhattisgarh,Unknown,6:39,Foggy,State Highway,Wet,Daylight,Signs,46,57,Female,Valid,Straight Road
+Madhya Pradesh,Unknown,8:10,Rainy,Urban Road,Dry,Dusk,Signals,30,20,Female,Expired,Bridge
+Puducherry,Unknown,1:35,Hazy,Urban Road,Dry,Dusk,Signs,55,41,Female,Valid,Straight Road
+Uttar Pradesh,Varanasi,18:51,Clear,National Highway,Wet,Dawn,Signals,34,23,Female,Expired,Bridge
+Maharashtra,Nagpur,13:34,Foggy,National Highway,Dry,Daylight,None,106,48,Male,None,Intersection
+Jammu and Kashmir,Unknown,3:29,Foggy,Urban Road,Damaged,Dawn,Police Checkpost,31,20,Male,None,Straight Road
+Tamil Nadu,Madurai,11:10,Stormy,National Highway,Wet,Daylight,Police Checkpost,92,43,Female,None,Intersection
+Madhya Pradesh,Unknown,15:58,Clear,State Highway,Under Construction,Daylight,Police Checkpost,71,65,Male,None,Straight Road
+Madhya Pradesh,Unknown,0:54,Stormy,National Highway,Damaged,Dusk,None,90,64,Female,Expired,Bridge
+Chandigarh,Unknown,15:42,Stormy,Village Road,Wet,Daylight,Signals,83,31,Female,Expired,Curve
+Uttar Pradesh,Varanasi,10:53,Hazy,National Highway,Under Construction,Dusk,None,33,24,Female,Valid,Straight Road
+Gujarat,Surat,15:1,Stormy,State Highway,Under Construction,Dawn,Signs,69,51,Female,Valid,Bridge
+Uttar Pradesh,Lucknow,9:25,Clear,National Highway,Under Construction,Dark,Signals,53,63,Male,Valid,Straight Road
+Maharashtra,Mumbai,23:21,Hazy,Urban Road,Damaged,Dawn,Signs,82,68,Female,Valid,Curve
+Odisha,Unknown,12:1,Stormy,State Highway,Damaged,Dark,Signs,79,41,Male,Valid,Curve
+Telangana,Unknown,17:37,Stormy,National Highway,Dry,Dawn,None,30,40,Male,None,Bridge
+West Bengal,Durgapur,11:2,Hazy,Village Road,Damaged,Dark,None,106,25,Female,Expired,Straight Road
+Kerala,Unknown,16:3,Foggy,State Highway,Damaged,Dawn,None,102,32,Female,Expired,Bridge
+Assam,Unknown,19:18,Foggy,National Highway,Under Construction,Dawn,None,48,69,Female,Expired,Curve
+Nagaland,Unknown,17:43,Foggy,Urban Road,Under Construction,Dusk,Police Checkpost,32,65,Male,Valid,Intersection
+Meghalaya,Unknown,6:20,Hazy,Urban Road,Under Construction,Dusk,Signs,59,60,Male,Valid,Straight Road
+Chhattisgarh,Unknown,17:8,Rainy,National Highway,Under Construction,Daylight,None,88,53,Female,Expired,Bridge
+Gujarat,Surat,20:19,Foggy,Village Road,Damaged,Dusk,Signs,83,56,Male,Valid,Intersection
+West Bengal,Kolkata,7:58,Clear,State Highway,Under Construction,Dawn,None,58,47,Female,Valid,Bridge
+West Bengal,Kolkata,7:46,Rainy,Village Road,Damaged,Dark,Signals,30,20,Male,Valid,Straight Road
+Tripura,Unknown,10:52,Foggy,National Highway,Damaged,Dawn,Signs,104,42,Male,Valid,Curve
+Karnataka,Bangalore,22:36,Rainy,Urban Road,Under Construction,Dark,Police Checkpost,93,44,Male,None,Intersection
+West Bengal,Durgapur,9:4,Foggy,State Highway,Damaged,Dark,Signs,82,53,Male,None,Intersection
+Chhattisgarh,Unknown,19:34,Rainy,Village Road,Wet,Daylight,Signs,82,48,Male,Valid,Curve
+Himachal Pradesh,Unknown,5:0,Stormy,Village Road,Under Construction,Daylight,Signs,108,37,Female,None,Intersection
+Gujarat,Ahmedabad,4:33,Hazy,National Highway,Dry,Dusk,None,41,49,Female,Valid,Curve
+Gujarat,Ahmedabad,0:26,Rainy,State Highway,Wet,Dusk,None,61,51,Female,None,Intersection
+Uttar Pradesh,Kanpur,18:57,Rainy,National Highway,Wet,Dusk,None,109,30,Male,Valid,Bridge
+Odisha,Unknown,22:43,Foggy,National Highway,Under Construction,Daylight,None,30,57,Male,Expired,Curve
+Uttarakhand,Unknown,9:10,Hazy,State Highway,Damaged,Dawn,Police Checkpost,114,25,Female,None,Straight Road
+Chhattisgarh,Unknown,5:38,Foggy,State Highway,Dry,Dusk,Signals,37,22,Male,Valid,Intersection
+Karnataka,Mangalore,20:21,Hazy,State Highway,Under Construction,Dark,Signs,50,44,Male,Expired,Straight Road
+Uttarakhand,Unknown,0:35,Stormy,National Highway,Wet,Dark,Police Checkpost,89,20,Male,None,Intersection
+Arunachal Pradesh,Unknown,22:31,Rainy,State Highway,Under Construction,Daylight,Police Checkpost,117,59,Male,None,Bridge
+West Bengal,Siliguri,0:24,Rainy,State Highway,Wet,Dawn,Signs,45,56,Female,None,Bridge
+Chhattisgarh,Unknown,7:9,Foggy,State Highway,Dry,Dawn,None,70,62,Female,Valid,Bridge
+Haryana,Unknown,8:33,Hazy,State Highway,Dry,Dark,Signals,60,56,Female,None,Intersection
+Andhra Pradesh,Vijayawada,7:51,Clear,National Highway,Dry,Dawn,None,95,51,Female,Expired,Bridge
+Assam,Unknown,6:10,Clear,Urban Road,Dry,Dusk,Signals,31,54,Female,Expired,Straight Road
+Himachal Pradesh,Unknown,10:6,Foggy,Village Road,Damaged,Dawn,None,85,55,Male,Valid,Intersection
+Odisha,Unknown,21:56,Hazy,Village Road,Dry,Daylight,Police Checkpost,110,48,Male,Valid,Curve
+Telangana,Unknown,10:54,Foggy,National Highway,Wet,Dawn,Signs,90,66,Male,Valid,Intersection
+Uttarakhand,Unknown,20:23,Foggy,Urban Road,Wet,Dark,None,61,35,Male,Expired,Straight Road
+Goa,Unknown,15:1,Clear,Village Road,Damaged,Dawn,None,35,23,Female,None,Curve
+Chandigarh,Unknown,17:55,Rainy,Village Road,Damaged,Dusk,Police Checkpost,85,65,Male,Valid,Straight Road
+Assam,Unknown,5:27,Stormy,State Highway,Wet,Daylight,Signals,99,59,Female,Valid,Intersection
+Odisha,Unknown,0:29,Hazy,Urban Road,Wet,Dusk,None,30,41,Female,None,Intersection
+Mizoram,Unknown,16:53,Hazy,Village Road,Dry,Dark,None,97,68,Male,None,Intersection
+Gujarat,Vadodara,13:40,Foggy,Urban Road,Wet,Dawn,Signs,105,59,Male,Expired,Intersection
+Meghalaya,Unknown,2:42,Hazy,State Highway,Under Construction,Dawn,Signs,94,45,Female,Expired,Straight Road
+Karnataka,Mysore,5:10,Stormy,Village Road,Wet,Dark,None,44,42,Female,None,Bridge
+Uttarakhand,Unknown,16:57,Clear,State Highway,Wet,Dark,Police Checkpost,66,25,Female,Expired,Straight Road
+Delhi,Dwarka,4:43,Rainy,State Highway,Under Construction,Dusk,None,77,63,Female,None,Intersection
+Jharkhand,Unknown,0:43,Clear,State Highway,Dry,Dark,Police Checkpost,38,57,Female,None,Straight Road
+Assam,Unknown,19:42,Clear,Village Road,Damaged,Dark,Signals,43,60,Female,None,Straight Road
+Jammu and Kashmir,Unknown,9:18,Clear,National Highway,Dry,Dusk,Signals,41,62,Male,None,Bridge
+Punjab,Unknown,15:40,Stormy,National Highway,Dry,Dark,Police Checkpost,30,49,Female,None,Curve
+Jammu and Kashmir,Unknown,17:12,Rainy,Urban Road,Under Construction,Dark,Signals,68,61,Female,Expired,Intersection
+Gujarat,Vadodara,9:3,Foggy,National Highway,Dry,Dawn,Signals,74,21,Female,Expired,Bridge
+Maharashtra,Nagpur,16:44,Hazy,State Highway,Under Construction,Dawn,Signals,101,45,Female,None,Bridge
+Manipur,Unknown,8:53,Hazy,Urban Road,Wet,Daylight,Signals,33,24,Female,Valid,Bridge
+Maharashtra,Nagpur,12:2,Hazy,Urban Road,Under Construction,Dusk,Signs,57,49,Female,Expired,Straight Road
+Chandigarh,Unknown,17:6,Rainy,Village Road,Damaged,Dusk,None,43,60,Male,Expired,Curve
+Madhya Pradesh,Unknown,2:57,Hazy,Urban Road,Dry,Dawn,Signs,81,18,Female,Expired,Intersection
+Bihar,Unknown,3:27,Hazy,Village Road,Dry,Dusk,Signals,67,63,Female,Expired,Bridge
+Tripura,Unknown,2:35,Foggy,State Highway,Under Construction,Dusk,Signals,98,64,Female,Expired,Curve
+Madhya Pradesh,Unknown,11:17,Clear,Village Road,Under Construction,Daylight,Signs,73,18,Female,Expired,Curve
+Jharkhand,Unknown,23:18,Stormy,Village Road,Dry,Dusk,None,95,36,Male,Expired,Intersection
+Assam,Unknown,12:31,Stormy,Urban Road,Damaged,Dark,None,82,27,Female,None,Bridge
+Punjab,Unknown,14:45,Rainy,Village Road,Wet,Daylight,Signals,74,57,Male,Expired,Curve
+Nagaland,Unknown,9:17,Stormy,Urban Road,Damaged,Dawn,Signs,47,37,Male,Valid,Curve
+Uttar Pradesh,Lucknow,1:29,Clear,National Highway,Damaged,Daylight,None,36,34,Female,Expired,Curve
+Gujarat,Ahmedabad,12:26,Rainy,State Highway,Under Construction,Daylight,Signs,59,55,Female,Expired,Bridge
+Tripura,Unknown,16:40,Rainy,National Highway,Dry,Dusk,Police Checkpost,37,40,Female,Expired,Straight Road
+Assam,Unknown,12:7,Stormy,Village Road,Damaged,Dusk,None,73,61,Female,None,Curve
+Karnataka,Mysore,12:46,Foggy,Urban Road,Dry,Dusk,None,60,58,Male,Expired,Straight Road
+Telangana,Unknown,13:12,Stormy,State Highway,Dry,Dawn,Signs,84,52,Male,Expired,Bridge
+Tripura,Unknown,10:51,Clear,State Highway,Dry,Daylight,Signs,100,62,Male,None,Intersection
+Andhra Pradesh,Tirupati,6:11,Rainy,State Highway,Wet,Dusk,None,98,44,Male,None,Intersection
+Kerala,Unknown,5:20,Clear,Urban Road,Under Construction,Dusk,None,86,30,Male,Expired,Curve
+Jammu and Kashmir,Unknown,7:50,Hazy,National Highway,Dry,Daylight,Police Checkpost,50,20,Male,Expired,Bridge
+Goa,Unknown,15:50,Stormy,Village Road,Wet,Dark,Signals,49,51,Female,Valid,Curve
+Gujarat,Vadodara,10:13,Stormy,Village Road,Wet,Daylight,Signs,102,29,Male,Valid,Curve
+Uttarakhand,Unknown,5:29,Stormy,Village Road,Damaged,Daylight,Signals,86,27,Male,Valid,Straight Road
+Meghalaya,Unknown,20:43,Hazy,National Highway,Dry,Dusk,None,103,64,Male,Expired,Straight Road
+Manipur,Unknown,11:22,Foggy,Village Road,Under Construction,Dark,Signals,41,37,Male,Expired,Straight Road
+Chhattisgarh,Unknown,18:43,Clear,State Highway,Damaged,Dusk,Signs,111,59,Male,Expired,Curve
+Karnataka,Mysore,22:37,Stormy,Urban Road,Wet,Dusk,None,92,20,Female,None,Intersection
+Manipur,Unknown,3:40,Foggy,Urban Road,Under Construction,Dark,Signals,32,26,Male,Valid,Intersection
+Jharkhand,Unknown,8:16,Hazy,National Highway,Under Construction,Dusk,Signs,50,61,Female,None,Curve
+Mizoram,Unknown,3:50,Rainy,State Highway,Under Construction,Dusk,Signs,83,34,Female,Expired,Intersection
+Chandigarh,Unknown,18:24,Stormy,State Highway,Damaged,Dusk,None,120,22,Male,Expired,Intersection
+Punjab,Unknown,2:20,Clear,National Highway,Dry,Dusk,Signs,66,50,Male,None,Intersection
+Tripura,Unknown,13:20,Clear,Village Road,Dry,Dawn,Police Checkpost,69,24,Male,None,Straight Road
+Telangana,Unknown,3:19,Stormy,Urban Road,Damaged,Dusk,None,73,50,Male,None,Curve
+Karnataka,Mangalore,17:25,Rainy,National Highway,Wet,Daylight,None,86,37,Male,None,Curve
+Madhya Pradesh,Unknown,21:40,Rainy,State Highway,Wet,Dusk,None,81,45,Female,Expired,Intersection
+Chandigarh,Unknown,17:9,Rainy,National Highway,Under Construction,Dark,None,61,47,Female,Valid,Bridge
+Tamil Nadu,Chennai,22:3,Hazy,National Highway,Wet,Daylight,None,35,31,Female,Valid,Intersection
+Delhi,Rohini,16:44,Stormy,State Highway,Under Construction,Daylight,None,77,63,Male,Expired,Intersection
+Chhattisgarh,Unknown,10:18,Clear,Urban Road,Wet,Daylight,Police Checkpost,119,49,Female,Expired,Bridge
+Puducherry,Unknown,4:31,Hazy,Urban Road,Under Construction,Dark,Police Checkpost,30,39,Male,Valid,Bridge
+West Bengal,Kolkata,20:12,Rainy,State Highway,Under Construction,Dawn,Police Checkpost,88,53,Male,Expired,Intersection
+Tamil Nadu,Chennai,21:27,Rainy,Urban Road,Under Construction,Dawn,Signals,80,32,Male,None,Intersection
+Punjab,Unknown,22:18,Stormy,Village Road,Wet,Dawn,Signs,49,57,Female,Expired,Intersection
+Karnataka,Bangalore,6:49,Rainy,Urban Road,Wet,Daylight,Signs,96,43,Male,Valid,Intersection
+Nagaland,Unknown,20:49,Foggy,National Highway,Dry,Daylight,Police Checkpost,79,54,Female,Expired,Intersection
+Maharashtra,Nagpur,20:4,Clear,National Highway,Wet,Dark,Signals,35,55,Male,Valid,Bridge
+Meghalaya,Unknown,4:47,Clear,Urban Road,Damaged,Dawn,Police Checkpost,95,18,Female,None,Curve
+Karnataka,Mangalore,23:33,Rainy,National Highway,Wet,Dark,Signals,31,42,Female,Valid,Straight Road
+Haryana,Unknown,6:1,Foggy,Urban Road,Dry,Dusk,Signs,70,50,Female,None,Curve
+Tamil Nadu,Madurai,22:19,Hazy,State Highway,Damaged,Daylight,Signals,55,67,Male,None,Straight Road
+Sikkim,Unknown,22:7,Foggy,State Highway,Wet,Dark,None,107,45,Female,Valid,Bridge
+Bihar,Unknown,6:44,Stormy,State Highway,Under Construction,Dark,None,44,34,Male,Valid,Curve
+Odisha,Unknown,8:19,Stormy,Village Road,Damaged,Dark,Signals,68,43,Male,Expired,Curve
+Telangana,Unknown,20:20,Hazy,Urban Road,Wet,Dawn,Signs,53,18,Female,Valid,Intersection
+Andhra Pradesh,Visakhapatnam,7:47,Clear,State Highway,Under Construction,Dawn,Police Checkpost,119,29,Male,None,Curve
+Chhattisgarh,Unknown,0:21,Foggy,Village Road,Dry,Dusk,Police Checkpost,56,61,Female,Valid,Intersection
+Madhya Pradesh,Unknown,10:31,Stormy,State Highway,Dry,Daylight,Police Checkpost,117,21,Male,Valid,Curve
+Assam,Unknown,23:25,Rainy,State Highway,Under Construction,Daylight,None,52,51,Female,Expired,Curve
+Nagaland,Unknown,8:16,Foggy,National Highway,Under Construction,Dark,None,53,48,Female,None,Curve
+Karnataka,Bangalore,2:21,Rainy,Village Road,Wet,Daylight,Police Checkpost,54,29,Male,Expired,Straight Road
+Chandigarh,Unknown,23:48,Clear,Urban Road,Wet,Daylight,None,119,51,Male,Expired,Bridge
+Arunachal Pradesh,Unknown,4:11,Hazy,National Highway,Under Construction,Daylight,Police Checkpost,101,35,Male,Valid,Curve
+Puducherry,Unknown,12:56,Clear,National Highway,Under Construction,Dark,Police Checkpost,86,62,Female,Expired,Curve
+Gujarat,Ahmedabad,6:52,Stormy,National Highway,Under Construction,Dark,Signals,56,70,Female,None,Bridge
+Tamil Nadu,Chennai,14:54,Hazy,Urban Road,Under Construction,Dawn,Signs,69,41,Male,Expired,Curve
+Assam,Unknown,7:50,Foggy,National Highway,Damaged,Daylight,None,54,43,Female,None,Intersection
+Jharkhand,Unknown,2:29,Clear,State Highway,Damaged,Dark,Signals,38,59,Female,None,Straight Road
+Meghalaya,Unknown,14:16,Hazy,State Highway,Under Construction,Dark,None,54,51,Male,None,Bridge
+Bihar,Unknown,20:20,Stormy,National Highway,Dry,Daylight,Signals,67,58,Male,Expired,Straight Road
+Manipur,Unknown,21:52,Clear,State Highway,Under Construction,Daylight,Police Checkpost,69,40,Male,None,Intersection
+Uttarakhand,Unknown,19:50,Hazy,State Highway,Dry,Daylight,Police Checkpost,69,44,Female,Expired,Curve
+Delhi,New Delhi,20:38,Clear,National Highway,Damaged,Dusk,None,90,48,Male,Valid,Intersection
+Bihar,Unknown,6:4,Stormy,Urban Road,Under Construction,Daylight,Signs,35,62,Female,Valid,Intersection
+Tripura,Unknown,7:15,Rainy,National Highway,Under Construction,Dawn,Signs,118,44,Female,Expired,Curve
+Haryana,Unknown,2:36,Rainy,Urban Road,Dry,Dawn,None,75,61,Male,None,Bridge
+Telangana,Unknown,20:47,Hazy,Urban Road,Under Construction,Dawn,None,116,62,Male,Expired,Curve
+Rajasthan,Udaipur,14:14,Stormy,Village Road,Dry,Dusk,Signals,120,51,Female,Valid,Bridge
+Puducherry,Unknown,15:21,Hazy,National Highway,Dry,Dark,Signals,73,53,Male,Valid,Curve
+Puducherry,Unknown,12:12,Hazy,State Highway,Wet,Dusk,Signs,40,35,Female,None,Bridge
+Madhya Pradesh,Unknown,12:46,Hazy,Village Road,Dry,Dusk,Signals,31,43,Male,Valid,Bridge
+Uttar Pradesh,Lucknow,15:18,Stormy,Village Road,Wet,Dark,Signals,45,40,Male,Valid,Bridge
+Assam,Unknown,20:55,Clear,National Highway,Under Construction,Dark,Signals,100,31,Female,Expired,Bridge
+Chandigarh,Unknown,17:40,Clear,Urban Road,Dry,Dusk,Police Checkpost,64,36,Male,Valid,Curve
+Himachal Pradesh,Unknown,5:36,Clear,Village Road,Under Construction,Dark,Signals,78,63,Male,Valid,Curve
+Sikkim,Unknown,4:57,Clear,Village Road,Under Construction,Dark,Signs,91,67,Male,None,Bridge
+Odisha,Unknown,2:24,Clear,Village Road,Dry,Daylight,Signs,66,61,Female,None,Straight Road
+Tamil Nadu,Coimbatore,4:46,Foggy,State Highway,Under Construction,Dark,None,34,51,Female,None,Curve
+Karnataka,Mangalore,19:24,Rainy,Urban Road,Damaged,Daylight,Signs,73,64,Female,None,Intersection
+Delhi,New Delhi,17:59,Foggy,National Highway,Dry,Dusk,Signs,67,67,Male,Valid,Bridge
+Madhya Pradesh,Unknown,23:11,Rainy,Village Road,Under Construction,Dark,None,108,47,Male,Expired,Curve
+Puducherry,Unknown,20:35,Foggy,National Highway,Damaged,Dark,Signs,65,67,Female,Expired,Bridge
+Kerala,Unknown,13:27,Rainy,National Highway,Dry,Daylight,None,78,62,Male,None,Curve
+Assam,Unknown,3:48,Stormy,National Highway,Damaged,Daylight,Signs,49,60,Female,Valid,Intersection
+Delhi,Rohini,9:15,Rainy,State Highway,Damaged,Dusk,Signs,87,49,Male,None,Straight Road
+Haryana,Unknown,20:24,Clear,Urban Road,Under Construction,Dusk,Signals,91,35,Female,Expired,Curve
+Punjab,Unknown,10:14,Clear,Urban Road,Wet,Dark,Signals,111,58,Male,None,Intersection
+Assam,Unknown,23:22,Foggy,Urban Road,Damaged,Dark,Signs,99,58,Female,Valid,Curve
+Odisha,Unknown,6:14,Foggy,National Highway,Damaged,Dusk,Police Checkpost,58,47,Male,Valid,Straight Road
+Chhattisgarh,Unknown,17:10,Hazy,Urban Road,Dry,Daylight,Signs,117,50,Male,None,Straight Road
+Sikkim,Unknown,5:53,Rainy,State Highway,Wet,Dusk,Police Checkpost,40,48,Female,Valid,Curve
+Mizoram,Unknown,5:35,Foggy,Urban Road,Under Construction,Daylight,Signs,35,47,Female,Expired,Straight Road
+West Bengal,Siliguri,3:40,Stormy,Village Road,Under Construction,Daylight,Signals,48,28,Male,Valid,Bridge
+Bihar,Unknown,5:19,Stormy,National Highway,Under Construction,Daylight,Signs,118,22,Female,Valid,Straight Road
+Tripura,Unknown,0:6,Clear,National Highway,Damaged,Dark,Signals,53,26,Male,None,Intersection
+West Bengal,Durgapur,3:30,Clear,State Highway,Under Construction,Dark,Signals,38,69,Male,Expired,Intersection
+Rajasthan,Udaipur,22:0,Clear,Village Road,Wet,Dusk,Police Checkpost,62,38,Female,Expired,Straight Road
+Tripura,Unknown,20:12,Foggy,National Highway,Damaged,Dawn,None,90,43,Female,Expired,Curve
+Bihar,Unknown,20:17,Foggy,National Highway,Wet,Daylight,Signs,40,40,Female,Expired,Intersection
+Rajasthan,Udaipur,12:25,Hazy,Urban Road,Under Construction,Dawn,None,51,47,Male,None,Intersection
+Jharkhand,Unknown,7:2,Stormy,State Highway,Wet,Dawn,None,83,40,Female,Expired,Curve
+Delhi,New Delhi,22:37,Clear,National Highway,Damaged,Daylight,Signs,55,64,Male,Expired,Straight Road
+Punjab,Unknown,0:54,Hazy,Village Road,Wet,Dark,Signals,106,45,Female,Valid,Intersection
+Sikkim,Unknown,4:9,Stormy,State Highway,Under Construction,Dark,Police Checkpost,120,40,Female,None,Bridge
+Tamil Nadu,Chennai,12:58,Foggy,Urban Road,Under Construction,Dusk,None,117,60,Female,Expired,Straight Road
+Uttarakhand,Unknown,13:34,Hazy,Urban Road,Under Construction,Dawn,Police Checkpost,50,29,Female,Expired,Curve
+Himachal Pradesh,Unknown,3:3,Rainy,National Highway,Damaged,Daylight,Police Checkpost,32,60,Female,Valid,Intersection
+Gujarat,Ahmedabad,15:17,Hazy,State Highway,Damaged,Dusk,Police Checkpost,32,23,Male,Valid,Intersection
+Uttar Pradesh,Varanasi,19:42,Stormy,State Highway,Dry,Dusk,Signs,106,22,Male,Expired,Curve
+Madhya Pradesh,Unknown,14:42,Hazy,Urban Road,Under Construction,Dawn,None,34,38,Female,Valid,Straight Road
+Karnataka,Mangalore,12:21,Hazy,State Highway,Damaged,Dark,Police Checkpost,41,22,Female,Expired,Curve
+Manipur,Unknown,2:1,Hazy,Urban Road,Wet,Daylight,Signs,120,67,Female,Expired,Straight Road
+Madhya Pradesh,Unknown,8:19,Clear,Village Road,Under Construction,Dusk,Signs,84,66,Male,Valid,Curve
+Uttarakhand,Unknown,13:44,Stormy,State Highway,Under Construction,Daylight,None,49,53,Female,None,Curve
+Jammu and Kashmir,Unknown,11:52,Stormy,Village Road,Under Construction,Dusk,Signals,79,54,Male,Expired,Straight Road
+Goa,Unknown,21:5,Hazy,Village Road,Wet,Daylight,Signals,95,27,Female,None,Intersection
+Uttarakhand,Unknown,0:41,Rainy,Urban Road,Damaged,Daylight,Police Checkpost,105,58,Female,None,Straight Road
+Chhattisgarh,Unknown,4:24,Stormy,State Highway,Damaged,Daylight,Police Checkpost,111,36,Male,Expired,Intersection
+Maharashtra,Pune,13:53,Stormy,Urban Road,Wet,Daylight,Signals,75,44,Male,None,Intersection
+Maharashtra,Mumbai,1:4,Hazy,Urban Road,Damaged,Dark,None,50,40,Male,Valid,Straight Road
+Manipur,Unknown,0:6,Clear,Urban Road,Dry,Dawn,Signs,98,27,Male,Expired,Straight Road
+Himachal Pradesh,Unknown,5:14,Stormy,Village Road,Damaged,Dark,Signs,93,22,Male,Valid,Intersection
+Delhi,New Delhi,20:15,Stormy,National Highway,Damaged,Dusk,Signs,102,63,Female,Expired,Straight Road
+Nagaland,Unknown,14:19,Foggy,State Highway,Dry,Daylight,Signals,38,69,Female,Valid,Intersection
+Karnataka,Mysore,21:18,Clear,Urban Road,Wet,Dark,Signs,118,47,Female,Expired,Curve
+Manipur,Unknown,17:8,Hazy,Village Road,Damaged,Daylight,Signals,120,28,Female,Valid,Intersection
+Meghalaya,Unknown,22:53,Hazy,National Highway,Damaged,Daylight,None,99,50,Female,None,Straight Road
+Telangana,Unknown,9:33,Hazy,Urban Road,Damaged,Dawn,Signs,30,20,Male,Valid,Straight Road
+Arunachal Pradesh,Unknown,13:4,Rainy,Urban Road,Under Construction,Dawn,None,43,67,Male,Expired,Curve
+Goa,Unknown,16:7,Clear,Village Road,Damaged,Dark,Police Checkpost,62,50,Male,Expired,Intersection
+Punjab,Unknown,19:19,Hazy,Urban Road,Under Construction,Dawn,Signs,67,33,Female,Expired,Straight Road
+Bihar,Unknown,16:26,Stormy,State Highway,Dry,Dawn,None,54,26,Female,Expired,Bridge
+Goa,Unknown,11:16,Rainy,National Highway,Wet,Daylight,Signals,97,45,Male,Valid,Bridge
+Haryana,Unknown,13:48,Rainy,Village Road,Damaged,Daylight,Signs,68,19,Male,Expired,Straight Road
+Gujarat,Ahmedabad,17:25,Foggy,State Highway,Damaged,Dusk,Signals,110,38,Female,Expired,Bridge
+Nagaland,Unknown,22:45,Rainy,State Highway,Wet,Dark,Police Checkpost,35,62,Male,Valid,Bridge
+Manipur,Unknown,0:54,Foggy,State Highway,Under Construction,Dark,None,42,38,Male,None,Intersection
+Kerala,Unknown,17:1,Hazy,National Highway,Dry,Daylight,None,100,30,Male,None,Curve
+Goa,Unknown,14:59,Foggy,Urban Road,Dry,Dark,Police Checkpost,109,48,Male,Expired,Straight Road
+Sikkim,Unknown,13:11,Clear,State Highway,Wet,Dusk,Police Checkpost,59,60,Male,Expired,Straight Road
+Puducherry,Unknown,21:33,Clear,Village Road,Under Construction,Dark,Signs,86,67,Female,Expired,Straight Road
+Arunachal Pradesh,Unknown,11:33,Rainy,Village Road,Under Construction,Daylight,Signals,75,66,Female,None,Curve
+Uttar Pradesh,Lucknow,21:9,Clear,Urban Road,Damaged,Dawn,Police Checkpost,49,50,Female,None,Straight Road
+Goa,Unknown,4:45,Foggy,State Highway,Under Construction,Dark,Signals,106,49,Female,None,Straight Road
+Jharkhand,Unknown,9:22,Rainy,State Highway,Damaged,Dark,Signals,118,25,Male,Valid,Bridge
+West Bengal,Kolkata,13:42,Hazy,National Highway,Wet,Dawn,None,112,38,Female,None,Bridge
+Odisha,Unknown,16:36,Foggy,National Highway,Under Construction,Dark,Police Checkpost,88,19,Male,None,Curve
+Punjab,Unknown,8:9,Stormy,State Highway,Wet,Dusk,None,85,52,Male,Expired,Bridge
+Jharkhand,Unknown,8:31,Hazy,State Highway,Wet,Daylight,Signals,46,37,Male,Valid,Bridge
+Bihar,Unknown,8:55,Stormy,Urban Road,Wet,Dark,Signs,45,32,Male,Valid,Straight Road
+Nagaland,Unknown,7:29,Foggy,National Highway,Damaged,Dark,Signals,62,39,Male,None,Straight Road
+Jharkhand,Unknown,22:27,Clear,Village Road,Dry,Daylight,Signs,65,19,Female,Expired,Straight Road
+Kerala,Unknown,0:7,Stormy,State Highway,Under Construction,Dawn,Signs,66,23,Female,Valid,Curve
+Sikkim,Unknown,0:0,Stormy,Village Road,Wet,Dusk,Police Checkpost,91,47,Male,Expired,Bridge
+Telangana,Unknown,16:38,Clear,National Highway,Dry,Daylight,Signs,46,44,Male,Valid,Curve
+Goa,Unknown,6:54,Clear,National Highway,Wet,Dusk,Signs,119,40,Female,None,Bridge
+Karnataka,Mysore,17:11,Hazy,Village Road,Wet,Dark,None,57,39,Female,Valid,Intersection
+West Bengal,Kolkata,17:10,Foggy,Urban Road,Under Construction,Daylight,Signs,115,32,Male,Valid,Intersection
+Karnataka,Bangalore,23:46,Clear,Village Road,Dry,Daylight,Signs,85,48,Female,Valid,Bridge
+Jammu and Kashmir,Unknown,2:23,Hazy,National Highway,Under Construction,Dusk,Police Checkpost,103,29,Male,Expired,Curve
+Chandigarh,Unknown,14:20,Clear,National Highway,Wet,Daylight,Police Checkpost,46,27,Female,None,Bridge
+Madhya Pradesh,Unknown,20:5,Clear,National Highway,Under Construction,Dawn,Signs,81,35,Female,None,Straight Road
+Odisha,Unknown,9:13,Hazy,Village Road,Damaged,Daylight,None,31,58,Male,Expired,Bridge
+Rajasthan,Jodhpur,10:34,Clear,State Highway,Wet,Daylight,Signs,90,65,Male,Valid,Bridge
+Uttarakhand,Unknown,6:40,Hazy,State Highway,Damaged,Dusk,Signs,61,18,Male,Expired,Bridge
+Uttarakhand,Unknown,23:32,Clear,Urban Road,Under Construction,Dark,Signs,66,54,Male,Valid,Bridge
+Kerala,Unknown,19:54,Clear,National Highway,Dry,Dark,Police Checkpost,44,56,Female,Expired,Intersection
+Madhya Pradesh,Unknown,20:31,Clear,Village Road,Under Construction,Daylight,Police Checkpost,69,61,Female,None,Curve
+Meghalaya,Unknown,3:10,Hazy,State Highway,Wet,Daylight,None,98,51,Male,None,Intersection
+Himachal Pradesh,Unknown,1:8,Stormy,Village Road,Damaged,Dusk,None,37,68,Male,Valid,Straight Road
+Karnataka,Bangalore,20:12,Clear,Village Road,Wet,Dawn,Signals,39,40,Female,Expired,Straight Road
+Goa,Unknown,12:0,Rainy,Village Road,Under Construction,Dawn,None,60,34,Female,Valid,Intersection
+Tamil Nadu,Madurai,18:40,Clear,Urban Road,Damaged,Daylight,None,61,52,Female,Valid,Bridge
+Telangana,Unknown,8:7,Stormy,National Highway,Under Construction,Dawn,Signals,54,50,Male,Expired,Curve
+Tripura,Unknown,6:37,Rainy,National Highway,Damaged,Dusk,Police Checkpost,82,61,Female,None,Intersection
+West Bengal,Siliguri,8:31,Stormy,State Highway,Wet,Dusk,None,76,26,Male,Expired,Bridge
+Meghalaya,Unknown,4:8,Foggy,National Highway,Damaged,Dawn,Signals,116,24,Male,Valid,Curve
+Telangana,Unknown,22:4,Clear,National Highway,Dry,Daylight,Police Checkpost,60,56,Female,Expired,Curve
+West Bengal,Siliguri,6:27,Foggy,National Highway,Under Construction,Daylight,None,103,51,Male,Expired,Intersection
+Madhya Pradesh,Unknown,17:12,Clear,Urban Road,Dry,Daylight,None,32,70,Male,None,Straight Road
+Sikkim,Unknown,21:32,Stormy,National Highway,Wet,Dark,Signals,109,61,Female,Expired,Straight Road
+Goa,Unknown,14:26,Stormy,Urban Road,Damaged,Dusk,Police Checkpost,62,62,Male,None,Bridge
+Chandigarh,Unknown,23:5,Hazy,Village Road,Dry,Dawn,Signals,46,51,Male,None,Intersection
+Jharkhand,Unknown,12:46,Rainy,Urban Road,Under Construction,Dusk,Police Checkpost,70,46,Male,Valid,Intersection
+Uttarakhand,Unknown,6:53,Stormy,Village Road,Damaged,Dawn,Police Checkpost,87,58,Female,Expired,Bridge
+Tamil Nadu,Coimbatore,8:38,Clear,State Highway,Damaged,Dusk,Signals,67,51,Female,Expired,Bridge
+Maharashtra,Mumbai,0:14,Hazy,Village Road,Wet,Dusk,None,105,59,Female,Expired,Straight Road
+Maharashtra,Pune,13:31,Foggy,Urban Road,Dry,Dark,None,120,31,Female,Valid,Intersection
+Andhra Pradesh,Vijayawada,9:38,Hazy,National Highway,Wet,Dusk,Signs,112,20,Male,Expired,Curve
+Delhi,New Delhi,4:51,Stormy,Urban Road,Dry,Dark,Signs,54,19,Male,None,Curve
+Gujarat,Surat,4:39,Clear,State Highway,Dry,Dark,None,40,41,Female,Expired,Intersection
+Andhra Pradesh,Tirupati,21:46,Stormy,Urban Road,Wet,Dawn,None,40,23,Male,Expired,Straight Road
+Rajasthan,Udaipur,0:53,Rainy,National Highway,Damaged,Dark,Signs,65,42,Male,None,Bridge
+Assam,Unknown,0:12,Foggy,Village Road,Under Construction,Daylight,None,103,70,Female,Expired,Curve
+Andhra Pradesh,Tirupati,13:3,Stormy,National Highway,Under Construction,Dark,Signs,32,70,Male,None,Intersection
+Haryana,Unknown,14:54,Clear,Village Road,Damaged,Dark,Signals,37,25,Male,Valid,Bridge
+Goa,Unknown,8:27,Foggy,Village Road,Dry,Dark,None,114,50,Female,Valid,Intersection
+Arunachal Pradesh,Unknown,3:45,Clear,National Highway,Damaged,Dusk,None,72,37,Male,Valid,Straight Road
+Nagaland,Unknown,14:58,Stormy,National Highway,Dry,Dark,Signals,80,19,Male,Valid,Intersection
+West Bengal,Kolkata,13:36,Hazy,Urban Road,Damaged,Dark,Signals,61,53,Female,Expired,Intersection
+Odisha,Unknown,15:5,Hazy,State Highway,Dry,Dawn,Signs,90,69,Female,Valid,Bridge
+West Bengal,Siliguri,0:13,Hazy,State Highway,Dry,Daylight,Signs,71,31,Male,Valid,Bridge
+Jammu and Kashmir,Unknown,14:59,Stormy,National Highway,Under Construction,Dark,None,88,59,Female,None,Intersection
+Chhattisgarh,Unknown,6:33,Foggy,State Highway,Dry,Dusk,Signals,68,32,Male,Valid,Bridge
+Punjab,Unknown,7:0,Hazy,Village Road,Damaged,Dawn,Signs,42,57,Female,Expired,Straight Road
+Manipur,Unknown,2:4,Clear,Urban Road,Under Construction,Daylight,Signs,58,18,Female,None,Curve
+West Bengal,Durgapur,18:31,Foggy,State Highway,Under Construction,Daylight,None,100,18,Male,Valid,Curve
+Manipur,Unknown,13:17,Rainy,Urban Road,Under Construction,Daylight,None,111,31,Female,None,Straight Road
+Himachal Pradesh,Unknown,15:2,Foggy,State Highway,Wet,Dusk,Signals,89,58,Male,None,Curve
+Delhi,Dwarka,17:14,Foggy,National Highway,Dry,Daylight,None,61,35,Male,None,Straight Road
+Nagaland,Unknown,9:24,Stormy,State Highway,Wet,Dark,Police Checkpost,90,49,Female,Valid,Intersection
+Punjab,Unknown,0:49,Hazy,National Highway,Wet,Daylight,None,99,29,Male,Expired,Intersection
+Himachal Pradesh,Unknown,17:24,Hazy,Urban Road,Dry,Dark,None,111,37,Female,Valid,Intersection
+Haryana,Unknown,0:26,Stormy,State Highway,Under Construction,Dusk,Signs,98,56,Female,Valid,Intersection
+Sikkim,Unknown,12:30,Rainy,National Highway,Dry,Dark,None,37,67,Male,None,Bridge
+Mizoram,Unknown,15:27,Hazy,State Highway,Dry,Dark,None,67,45,Male,None,Intersection
+Sikkim,Unknown,10:12,Foggy,Urban Road,Dry,Dark,Signs,78,56,Male,None,Bridge
+Sikkim,Unknown,8:34,Rainy,National Highway,Wet,Dark,Police Checkpost,73,70,Male,Expired,Curve
+Telangana,Unknown,8:29,Clear,State Highway,Under Construction,Dusk,Police Checkpost,41,24,Female,None,Bridge
+Meghalaya,Unknown,17:2,Foggy,Village Road,Dry,Daylight,None,100,52,Male,Expired,Intersection
+Chhattisgarh,Unknown,19:58,Clear,State Highway,Dry,Dark,Signs,54,54,Male,Expired,Intersection
+Gujarat,Surat,2:20,Clear,Urban Road,Under Construction,Dark,Signs,84,61,Female,None,Intersection
+Jharkhand,Unknown,14:18,Foggy,National Highway,Under Construction,Dawn,None,103,58,Female,None,Straight Road
+Chhattisgarh,Unknown,8:59,Rainy,Urban Road,Wet,Dusk,Signs,103,62,Female,Expired,Curve
+Nagaland,Unknown,21:35,Rainy,Urban Road,Dry,Dusk,Signals,97,28,Male,Valid,Straight Road
+Assam,Unknown,23:25,Clear,National Highway,Under Construction,Daylight,Police Checkpost,60,48,Male,Valid,Intersection
+Tripura,Unknown,12:28,Foggy,National Highway,Damaged,Dawn,None,38,49,Female,None,Intersection
+Bihar,Unknown,14:33,Foggy,State Highway,Under Construction,Dusk,Signals,56,56,Male,Valid,Intersection
+Goa,Unknown,14:42,Clear,Urban Road,Under Construction,Daylight,None,100,59,Male,Expired,Intersection
+Assam,Unknown,0:49,Hazy,Urban Road,Wet,Dark,Signs,79,22,Female,Expired,Bridge
+Mizoram,Unknown,9:21,Stormy,Village Road,Damaged,Dark,Police Checkpost,104,18,Female,None,Intersection
+Nagaland,Unknown,13:47,Hazy,Village Road,Wet,Dusk,Signals,40,60,Female,Expired,Bridge
+West Bengal,Kolkata,11:33,Hazy,Village Road,Under Construction,Daylight,Signs,49,49,Male,Valid,Curve
+Manipur,Unknown,14:5,Stormy,Urban Road,Damaged,Dawn,Signals,93,70,Female,Expired,Intersection
+Goa,Unknown,1:23,Hazy,National Highway,Damaged,Daylight,None,59,48,Male,None,Straight Road
+Maharashtra,Nagpur,15:36,Clear,Urban Road,Damaged,Daylight,Police Checkpost,46,49,Female,Expired,Intersection
+Goa,Unknown,4:11,Clear,Urban Road,Wet,Daylight,Signs,49,34,Female,Valid,Straight Road
+Mizoram,Unknown,18:22,Rainy,State Highway,Dry,Daylight,Police Checkpost,46,62,Female,Expired,Curve
+Sikkim,Unknown,21:28,Rainy,State Highway,Under Construction,Daylight,Police Checkpost,109,21,Male,Valid,Straight Road
+Haryana,Unknown,20:13,Clear,Village Road,Dry,Dark,None,96,53,Male,None,Intersection
+Tripura,Unknown,5:23,Rainy,State Highway,Under Construction,Dawn,Police Checkpost,35,40,Female,None,Bridge
+Assam,Unknown,8:24,Clear,Village Road,Under Construction,Dark,Signals,95,21,Female,None,Bridge
+Maharashtra,Nagpur,5:39,Stormy,State Highway,Damaged,Daylight,Signals,75,37,Female,Expired,Straight Road
+Manipur,Unknown,23:9,Rainy,National Highway,Damaged,Dawn,Signs,49,36,Male,None,Bridge
+Madhya Pradesh,Unknown,13:9,Rainy,Village Road,Dry,Dawn,Signals,65,35,Male,None,Straight Road
+Bihar,Unknown,14:40,Rainy,National Highway,Damaged,Dusk,Signs,101,45,Male,Expired,Curve
+Kerala,Unknown,8:40,Stormy,State Highway,Under Construction,Dawn,Police Checkpost,106,54,Male,Valid,Bridge
+Chandigarh,Unknown,20:7,Foggy,Urban Road,Under Construction,Dusk,None,101,49,Female,Valid,Curve
+Karnataka,Mangalore,14:12,Stormy,State Highway,Dry,Dusk,Signals,68,50,Female,None,Straight Road
+Karnataka,Mangalore,13:0,Hazy,Village Road,Under Construction,Dusk,None,66,34,Female,None,Straight Road
+Puducherry,Unknown,21:57,Rainy,National Highway,Damaged,Dark,Police Checkpost,118,42,Male,Valid,Bridge
+Maharashtra,Pune,12:6,Foggy,State Highway,Damaged,Dusk,Signals,71,20,Female,Valid,Bridge
+Goa,Unknown,3:39,Hazy,Village Road,Under Construction,Dark,Signals,30,66,Male,Expired,Curve
+Assam,Unknown,7:34,Hazy,Urban Road,Wet,Dawn,None,32,60,Female,None,Intersection
+Chandigarh,Unknown,16:58,Clear,Village Road,Wet,Dusk,Police Checkpost,107,60,Female,Expired,Bridge
+Meghalaya,Unknown,0:22,Foggy,State Highway,Damaged,Dark,None,112,37,Female,Valid,Intersection
+Odisha,Unknown,13:7,Clear,State Highway,Dry,Daylight,Signals,78,44,Female,Expired,Curve
+Nagaland,Unknown,19:5,Rainy,Village Road,Wet,Dark,Police Checkpost,31,20,Female,None,Bridge
+Odisha,Unknown,14:37,Clear,Urban Road,Under Construction,Dusk,Signals,104,43,Male,None,Straight Road
+Tamil Nadu,Madurai,14:10,Rainy,Urban Road,Under Construction,Daylight,Signals,72,22,Male,None,Bridge
+Goa,Unknown,17:31,Rainy,National Highway,Under Construction,Daylight,Police Checkpost,107,20,Female,Expired,Straight Road
+Manipur,Unknown,22:5,Foggy,State Highway,Under Construction,Daylight,None,52,70,Female,Expired,Curve
+Delhi,New Delhi,20:51,Hazy,State Highway,Damaged,Dusk,Signals,57,51,Male,None,Bridge
+Sikkim,Unknown,1:5,Foggy,National Highway,Dry,Dawn,Signs,105,26,Female,None,Bridge
+Karnataka,Bangalore,11:4,Clear,Village Road,Dry,Dark,Police Checkpost,56,37,Female,Valid,Bridge
+Maharashtra,Nagpur,2:30,Rainy,Village Road,Damaged,Daylight,None,99,50,Male,Valid,Curve
+Delhi,New Delhi,0:2,Hazy,State Highway,Damaged,Daylight,None,48,47,Male,None,Curve
+Haryana,Unknown,23:24,Rainy,Urban Road,Damaged,Dawn,Signs,59,32,Female,None,Bridge
+Assam,Unknown,5:4,Foggy,State Highway,Wet,Dark,Signs,51,45,Female,Valid,Curve
+Jharkhand,Unknown,14:33,Rainy,Village Road,Under Construction,Dark,Signals,115,48,Male,Expired,Straight Road
+Nagaland,Unknown,13:27,Stormy,National Highway,Dry,Dark,Signals,46,43,Female,Expired,Bridge
+Delhi,Rohini,3:42,Rainy,Urban Road,Under Construction,Dusk,Signs,69,64,Male,Valid,Curve
+Maharashtra,Mumbai,2:40,Hazy,Urban Road,Under Construction,Dark,Signs,119,37,Female,Valid,Straight Road
+Himachal Pradesh,Unknown,6:56,Rainy,National Highway,Dry,Daylight,Signs,60,42,Female,Valid,Bridge
+Gujarat,Vadodara,17:33,Hazy,National Highway,Wet,Dark,Signs,46,23,Female,Valid,Curve
+Tamil Nadu,Coimbatore,15:36,Hazy,State Highway,Under Construction,Dawn,None,103,47,Male,Expired,Straight Road
+Assam,Unknown,20:2,Clear,State Highway,Wet,Dawn,Signs,75,55,Female,None,Bridge
+Kerala,Unknown,12:24,Stormy,Urban Road,Dry,Dark,Signs,75,39,Male,Expired,Intersection
+Rajasthan,Udaipur,14:39,Rainy,National Highway,Damaged,Dark,None,56,39,Female,None,Bridge
+Andhra Pradesh,Tirupati,18:24,Stormy,Urban Road,Dry,Dusk,None,57,59,Male,None,Bridge
+Delhi,Rohini,13:21,Foggy,State Highway,Damaged,Dark,None,45,52,Female,Expired,Straight Road
+Puducherry,Unknown,10:45,Foggy,National Highway,Damaged,Dark,Police Checkpost,88,69,Female,Valid,Intersection
+Gujarat,Ahmedabad,2:24,Rainy,Village Road,Dry,Dark,Signs,114,42,Male,None,Curve
+Uttarakhand,Unknown,10:24,Foggy,Urban Road,Damaged,Dusk,Signals,32,19,Female,Valid,Curve
+Odisha,Unknown,11:43,Rainy,Urban Road,Under Construction,Dusk,Signals,105,39,Male,None,Bridge
+Delhi,Rohini,23:18,Stormy,National Highway,Dry,Dark,Signs,112,21,Male,Expired,Curve
+Arunachal Pradesh,Unknown,10:34,Rainy,Village Road,Damaged,Dark,Signs,102,45,Female,Valid,Curve
+Uttar Pradesh,Varanasi,20:31,Stormy,Village Road,Dry,Dusk,Police Checkpost,87,27,Male,Expired,Intersection
+Chhattisgarh,Unknown,12:48,Rainy,National Highway,Under Construction,Dawn,None,71,42,Female,Valid,Bridge
+Assam,Unknown,22:42,Stormy,National Highway,Dry,Dark,Signs,47,20,Male,Valid,Bridge
+Manipur,Unknown,22:52,Rainy,Village Road,Under Construction,Dark,None,39,38,Male,None,Bridge
+Kerala,Unknown,9:21,Foggy,Urban Road,Wet,Daylight,Signs,37,33,Female,Expired,Straight Road
+Andhra Pradesh,Visakhapatnam,15:12,Clear,State Highway,Dry,Daylight,Police Checkpost,86,23,Male,Valid,Straight Road
+Goa,Unknown,1:12,Clear,National Highway,Wet,Dusk,Signs,65,40,Female,Valid,Curve
+Delhi,Dwarka,15:28,Hazy,Village Road,Under Construction,Daylight,Signs,95,24,Female,None,Intersection
+Tamil Nadu,Madurai,13:19,Hazy,State Highway,Wet,Daylight,Police Checkpost,42,55,Female,Valid,Bridge
+Uttar Pradesh,Lucknow,17:45,Rainy,State Highway,Under Construction,Dawn,Police Checkpost,76,18,Female,None,Intersection
+Mizoram,Unknown,15:54,Hazy,State Highway,Under Construction,Dark,Police Checkpost,38,66,Male,Valid,Straight Road
+Tamil Nadu,Chennai,9:34,Hazy,National Highway,Wet,Daylight,Signals,37,50,Female,Valid,Bridge
+Tripura,Unknown,7:8,Stormy,National Highway,Wet,Dawn,Police Checkpost,36,56,Male,Valid,Bridge
+Odisha,Unknown,19:44,Rainy,Urban Road,Damaged,Dusk,None,104,53,Female,Valid,Bridge
+Telangana,Unknown,21:19,Clear,State Highway,Under Construction,Daylight,Signs,34,19,Female,None,Straight Road
+Meghalaya,Unknown,6:57,Clear,Village Road,Under Construction,Dusk,Police Checkpost,69,31,Female,Valid,Bridge
+Nagaland,Unknown,16:46,Hazy,State Highway,Damaged,Daylight,Signs,105,42,Male,None,Intersection
+Karnataka,Mysore,22:1,Foggy,Urban Road,Dry,Dark,Signs,80,51,Female,None,Intersection
+Tripura,Unknown,7:9,Rainy,State Highway,Wet,Daylight,Signs,71,31,Male,Valid,Curve
+Jharkhand,Unknown,2:18,Clear,State Highway,Under Construction,Dusk,None,64,29,Male,Expired,Bridge
+Chhattisgarh,Unknown,8:58,Stormy,National Highway,Damaged,Daylight,Signs,115,70,Male,None,Curve
+Uttarakhand,Unknown,16:15,Stormy,State Highway,Dry,Dusk,Signals,37,58,Female,None,Curve
+Goa,Unknown,14:29,Foggy,State Highway,Damaged,Dawn,None,64,19,Male,None,Straight Road
+Andhra Pradesh,Vijayawada,5:52,Foggy,State Highway,Under Construction,Daylight,None,117,36,Female,None,Straight Road
+Arunachal Pradesh,Unknown,18:22,Hazy,National Highway,Dry,Daylight,None,115,26,Male,Valid,Intersection
+Kerala,Unknown,3:47,Clear,Urban Road,Damaged,Dawn,Signs,110,26,Female,Valid,Bridge
+Rajasthan,Udaipur,5:59,Hazy,Urban Road,Under Construction,Dark,Signals,36,20,Female,None,Intersection
+Mizoram,Unknown,15:15,Clear,Village Road,Under Construction,Dusk,Signs,49,50,Male,Expired,Intersection
+Meghalaya,Unknown,20:40,Foggy,Urban Road,Wet,Dark,Signs,70,46,Male,Valid,Intersection
+Tripura,Unknown,14:23,Clear,Urban Road,Damaged,Daylight,Signs,101,24,Female,None,Intersection
+Rajasthan,Jodhpur,10:2,Rainy,Urban Road,Dry,Daylight,None,55,31,Female,None,Straight Road
+Mizoram,Unknown,5:46,Hazy,State Highway,Dry,Dawn,None,32,61,Male,None,Intersection
+Chhattisgarh,Unknown,0:31,Rainy,Urban Road,Damaged,Dawn,Police Checkpost,107,25,Male,None,Straight Road
+Mizoram,Unknown,19:47,Hazy,Village Road,Damaged,Dark,Signs,101,22,Male,None,Curve
+Haryana,Unknown,22:36,Clear,Urban Road,Damaged,Dark,None,61,46,Female,Valid,Bridge
+Bihar,Unknown,17:14,Rainy,National Highway,Damaged,Daylight,None,107,70,Male,None,Intersection
+West Bengal,Kolkata,21:29,Stormy,State Highway,Under Construction,Dawn,Signs,59,29,Male,None,Straight Road
+Jharkhand,Unknown,20:49,Clear,State Highway,Under Construction,Dusk,Signs,62,70,Female,None,Intersection
+Jammu and Kashmir,Unknown,16:13,Hazy,State Highway,Dry,Dark,None,102,59,Female,Valid,Curve
+Arunachal Pradesh,Unknown,11:37,Clear,National Highway,Under Construction,Dawn,Signs,33,28,Female,Expired,Bridge
+Odisha,Unknown,23:3,Rainy,Village Road,Dry,Daylight,Signals,31,33,Male,Expired,Curve
+Meghalaya,Unknown,18:32,Foggy,National Highway,Under Construction,Dusk,None,58,19,Female,Valid,Straight Road
+Chhattisgarh,Unknown,9:16,Stormy,Village Road,Dry,Daylight,Signals,99,56,Male,Expired,Bridge
+Jammu and Kashmir,Unknown,16:42,Stormy,Village Road,Dry,Daylight,Signals,88,60,Female,None,Bridge
+Meghalaya,Unknown,0:51,Foggy,Village Road,Damaged,Dark,Signs,45,23,Male,Expired,Straight Road

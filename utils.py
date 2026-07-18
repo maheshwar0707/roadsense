@@ -1,6 +1,7 @@
 import pandas as pd
 import streamlit as st
 import os
+import joblib
 
 @st.cache_data
 def load_data():
@@ -217,30 +218,118 @@ def get_state_coordinates():
 
 @st.cache_data
 def load_state_safety_data():
-    """Loads cleaned state-wise road safety dataset (2019-2023)."""
-    csv_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "india_state_road_stats_2019_2023.csv")
+    """Loads cleaned state-wise road safety dataset (2019-2024)."""
+    csv_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "india_state_road_stats_2019_2024.csv")
     if os.path.exists(csv_path):
         return pd.read_csv(csv_path)
     return pd.DataFrame(columns=['State', 'Year', 'Accidents', 'Fatalities', 'Fatal_Accidents'])
 
 @st.cache_data
 def load_collision_data():
-    """Loads the road accidents classified by type of collision (2022-2023)."""
-    csv_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "type_of_collision_2023.csv")
+    """Loads the road accidents classified by type of collision (2023-2024)."""
+    csv_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "type_of_collision_2024.csv")
     if os.path.exists(csv_path):
         df = pd.read_csv(csv_path)
         # Filter out % share and Total rows
-        df = df[~df['Type of collision'].str.contains('% share', case=False, na=False)]
+        df = df[~df['Type of collision'].astype(str).str.contains('% share', case=False, na=False)]
         df = df[df['Type of collision'] != 'Total']
         
         # Clean numeric columns (remove commas and convert to float/int)
-        num_cols = ['2022-Accidents', '2022-Killed', '2022-injured', '2023-Accidents', '2023-Killed', '2023-injured']
+        num_cols = ['2023-Accidents', '2023-Killed', '2023-injured', '2024-Accidents', '2024-Killed', '2024-injured']
         for col in num_cols:
             if col in df.columns:
                 df[col] = df[col].astype(str).str.replace(',', '').str.replace('"', '').str.strip()
                 df[col] = pd.to_numeric(df[col], errors='coerce').fillna(0).astype(int)
         return df
-    return pd.DataFrame(columns=['Type of collision', '2022-Accidents', '2022-Killed', '2022-injured', '2023-Accidents', '2023-Killed', '2023-injured'])
+    return pd.DataFrame(columns=['Type of collision', '2023-Accidents', '2023-Killed', '2023-injured', '2024-Accidents', '2024-Killed', '2024-injured'])
+
+@st.cache_data
+def load_violation_data():
+    """Loads the road accidents by type of violation (2023-2024)."""
+    csv_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "type_of_violation_2024.csv")
+    if os.path.exists(csv_path):
+        df = pd.read_csv(csv_path)
+        df = df[~df['Category'].astype(str).str.contains('share', case=False, na=False)]
+        df = df[df['Category'] != 'All India']
+        num_cols = ['2023-Accidents', '2023-Killed', '2023-injured', '2024-Accidents', '2024-Killed', '2024-injured']
+        for col in num_cols:
+            if col in df.columns:
+                df[col] = df[col].astype(str).str.replace(',', '').str.replace('"', '').str.strip()
+                df[col] = pd.to_numeric(df[col], errors='coerce').fillna(0).astype(int)
+        return df
+    return pd.DataFrame()
+
+@st.cache_data
+def load_license_data():
+    """Loads the road accidents by type of license (2020-2024)."""
+    csv_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "type_of_license_2024.csv")
+    if os.path.exists(csv_path):
+        df = pd.read_csv(csv_path)
+        df = df[~df['Type of license'].astype(str).str.contains('share', case=False, na=False)]
+        df = df[df['Type of license'] != 'Total']
+        for year in ['2020', '2021', '2022', '2023', '2024']:
+            if year in df.columns:
+                df[year] = df[year].astype(str).str.replace(',', '').str.replace('"', '').str.strip()
+                df[year] = pd.to_numeric(df[year], errors='coerce').fillna(0).astype(int)
+        return df
+    return pd.DataFrame()
+
+@st.cache_data
+def load_safety_device_data():
+    """Loads safety device absence stats (2024)."""
+    csv_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "absence_of_safety_devices_2024.csv")
+    if os.path.exists(csv_path):
+        df = pd.read_csv(csv_path)
+        df = df[~df['Category'].astype(str).str.contains('share', case=False, na=False)]
+        df = df[df['Category'] != 'Total']
+        num_cols = ['No Helmet - Killed', 'No Helmet - Injured', 'No Seat belt - killed', 'No seat belt - injured']
+        for col in num_cols:
+            if col in df.columns:
+                df[col] = df[col].astype(str).str.replace(',', '').str.replace('"', '').str.strip()
+                df[col] = pd.to_numeric(df[col], errors='coerce').fillna(0).astype(int)
+        return df
+    return pd.DataFrame()
+
+@st.cache_data
+def load_road_user_data():
+    """Loads fatalities by road user (2023-2024)."""
+    csv_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "crash_fatalities_by_road_user_2024.csv")
+    if os.path.exists(csv_path):
+        df = pd.read_csv(csv_path)
+        df = df[~df['Road-user category'].astype(str).str.contains('share', case=False, na=False)]
+        df = df[df['Road-user category'] != 'Total']
+        num_cols = ['Persons killed 2023', 'Persons killed 2024']
+        for col in num_cols:
+            if col in df.columns:
+                df[col] = df[col].astype(str).str.replace(',', '').str.replace('"', '').str.strip()
+                df[col] = pd.to_numeric(df[col], errors='coerce').fillna(0).astype(int)
+        return df
+    return pd.DataFrame()
+
+@st.cache_data
+def load_density_data():
+    """Loads accident rates, registrations and road density (2014-2024)."""
+    csv_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "accident_rate_registered_vehicles_2024.csv")
+    if os.path.exists(csv_path):
+        df = pd.read_csv(csv_path)
+        df = df[df['Year'].notna() & (df['Year'] != 'CAGR 2014/2024') & (df['Year'] != 'NA') & (df['Year'] != '(P)')]
+        df['Year'] = pd.to_numeric(df['Year'], errors='coerce').astype(int)
+        return df
+    return pd.DataFrame()
+
+@st.cache_data
+def load_large_cities_data():
+    """Loads large cities road safety statistics (2023-2024)."""
+    csv_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "large_cities_road_stats_2024.csv")
+    if os.path.exists(csv_path):
+        df = pd.read_csv(csv_path)
+        num_cols = ['2023 Accidents', '2024 Accidents', '2023 Killed', '2024 Killed']
+        for col in num_cols:
+            if col in df.columns:
+                df[col] = df[col].astype(str).str.replace(',', '').str.replace('"', '').str.strip()
+                df[col] = pd.to_numeric(df[col], errors='coerce').fillna(0).astype(int)
+        return df
+    return pd.DataFrame()
 
 @st.cache_data
 def calculate_district_risk_index(district_name, active_state="Tamil Nadu"):
@@ -449,33 +538,90 @@ def apply_custom_css():
     </style>
     """, unsafe_allow_html=True)
 
+@st.cache_resource
+def load_ml_model():
+    model_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models", "risk_model.pkl")
+    if os.path.exists(model_path):
+        try:
+            return joblib.load(model_path)
+        except Exception:
+            return None
+    return None
+
 def calculate_predictive_risk(inputs: dict, rdi: float = 1.0) -> float:
+    model_package = load_ml_model()
+    if model_package is None:
+        try:
+            speed_score = {'Low': 5, 'Medium': 15, 'High': 35}.get(inputs.get('Speed', 'Medium'), 15)
+            time_score = {'Morning': 5, 'Afternoon': 8, 'Evening': 20, 'Night': 30}.get(inputs.get('Time', 'Morning'), 8)
+            weather_score = {'Clear': 2, 'Rainy': 15, 'Foggy': 25, 'Snowy': 35}.get(inputs.get('Weather', 'Clear'), 2)
+            vehicle_score = {'Car': 10, 'Bike': 28, 'Truck': 22, 'Bus': 14}.get(inputs.get('Vehicle', 'Car'), 10)
+            area_score = {'Urban': 25, 'Rural': 12, 'Highway': 20}.get(inputs.get('Area', 'Highway'), 20)
+            age_score = {'18-25': 25, '26-40': 10, '41-60': 15, '60+': 20}.get(inputs.get('Age', '26-40'), 10)
+            gender_score = {'Male': 15, 'Female': 8, 'Other': 12}.get(inputs.get('Gender', 'Male'), 15)
+            
+            base_risk = (
+                (speed_score * 0.20) +
+                (weather_score * 0.15) +
+                (time_score * 0.15) +
+                (vehicle_score * 0.15) +
+                (area_score * 0.15) +
+                (age_score * 0.10) +
+                (gender_score * 0.10)
+            )
+            return float(max(0.0, min(100.0, base_risk * rdi)))
+        except Exception:
+            return 12.0
+
     try:
-        speed_score = {'Low': 5, 'Medium': 15, 'High': 35}.get(inputs.get('Speed', 'Medium'), 15)
-        time_score = {'Morning': 5, 'Afternoon': 8, 'Evening': 20, 'Night': 30}.get(inputs.get('Time', 'Morning'), 8)
-        weather_score = {'Clear': 2, 'Rainy': 15, 'Foggy': 25, 'Snowy': 35}.get(inputs.get('Weather', 'Clear'), 2)
-        vehicle_score = {'Car': 10, 'Bike': 28, 'Truck': 22, 'Bus': 14}.get(inputs.get('Vehicle', 'Car'), 10)
-        area_score = {'Urban': 25, 'Rural': 12, 'Highway': 20}.get(inputs.get('Area', 'Highway'), 20)
-        age_score = {'18-25': 25, '26-40': 10, '41-60': 15, '60+': 20}.get(inputs.get('Age', '26-40'), 10)
-        gender_score = {'Male': 15, 'Female': 8, 'Other': 12}.get(inputs.get('Gender', 'Male'), 15)
+        model = model_package["model"]
+        features = model_package["features"]
+        states = model_package.get("states", [])
         
-        base_risk = (
-            (speed_score * 0.20) +
-            (weather_score * 0.15) +
-            (time_score * 0.15) +
-            (vehicle_score * 0.15) +
-            (area_score * 0.15) +
-            (age_score * 0.10) +
-            (gender_score * 0.10)
-        )
+        active_state = st.session_state.get("selected_state", "Tamil Nadu")
+        state_code = states.index(active_state) if active_state in states else 30
         
-        # Apply the Regional Danger Index multiplier
-        final_risk = base_risk * rdi
-        return float(max(0.0, min(100.0, final_risk)))
+        speed_limit = {'Low': 30, 'Medium': 50, 'High': 80}.get(inputs.get('Speed'), 50)
+        weather = {'Clear': 1, 'Rainy': 2, 'Foggy': 3, 'Snowy': 3}.get(inputs.get('Weather'), 1)
+        light = {'Morning': 1, 'Afternoon': 1, 'Evening': 4, 'Night': 4}.get(inputs.get('Time'), 1)
+        vehicle_type = {'Car': 19, 'Bike': 9, 'Truck': 11, 'Bus': 5}.get(inputs.get('Vehicle'), 19)
+        
+        age_map = {'18-25': 21, '26-40': 33, '41-60': 50, '60+': 68}
+        age = age_map.get(inputs.get('Age'), 35)
+        sex = {'Male': 1, 'Female': 2, 'Other': 1}.get(inputs.get('Gender'), 1)
+        
+        surface = 2 if weather == 2 else 1
+        violation = 1 if speed_limit == 80 else 6
+        safety_device = 1 if (inputs.get('Vehicle') == 'Bike' and np.random.rand() < 0.3) else 0
+        
+        feat_dict = {
+            'State_Code': state_code,
+            'Did_Police_Officer_Attend_Scene_of_Accident': 1,
+            'Age_of_Driver': age,
+            'Vehicle_Type': vehicle_type,
+            'Age_of_Vehicle': 5,
+            'Engine_Capacity_(CC)': 1500,
+            'Day_of_Week': 3,
+            'Weather_Conditions': weather,
+            'Road_Surface_Conditions': surface,
+            'Light_Conditions': light,
+            'Sex_of_Driver': sex,
+            'Speed_limit': speed_limit,
+            'Traffic_Violation': violation,
+            'Safety_Device_Absent': safety_device
+        }
+        
+        import pandas as pd
+        df_feat = pd.DataFrame([feat_dict])[features]
+        prob = model.predict_proba(df_feat)[0]
+        
+        risk_score = (prob[0] * 100.0) + (prob[1] * 50.0) + (prob[2] * 10.0)
+        return float(max(0.0, min(100.0, risk_score * rdi)))
     except Exception:
         return 12.0
 
 def calculate_risk_factors(inputs: dict, rdi: float = 1.0):
+    pred_risk = calculate_predictive_risk(inputs, rdi)
     try:
         speed_score = {'Low': 5, 'Medium': 15, 'High': 35}.get(inputs.get('Speed', 'Medium'), 15)
         time_score = {'Morning': 5, 'Afternoon': 8, 'Evening': 20, 'Night': 30}.get(inputs.get('Time', 'Morning'), 8)
@@ -495,20 +641,60 @@ def calculate_risk_factors(inputs: dict, rdi: float = 1.0):
             (f"Driver Gender: {inputs.get('Gender')}", gender_score * 0.10)
         ]
         
-        base_risk = sum(c[1] for c in contribs)
-        final_risk = base_risk * rdi
+        base_risk_sum = sum(c[1] for c in contribs)
+        scale_factor = (pred_risk / (base_risk_sum * rdi)) if base_risk_sum > 0 else 1.0
         
         scaled_contribs = []
         for name, base_val in contribs:
-            scaled_contribs.append({'name': name, 'impact': base_val * rdi})
+            scaled_contribs.append({'name': name, 'impact': base_val * rdi * scale_factor})
             
         if rdi != 1.0:
-            location_impact = base_risk * (rdi - 1.0)
+            location_impact = pred_risk * (1.0 - (1.0 / rdi))
             scaled_contribs.append({'name': f"Regional Danger Index multiplier ({rdi:.2f}x)", 'impact': location_impact})
             
         scaled_contribs = sorted(scaled_contribs, key=lambda x: x['impact'], reverse=True)
-        return float(max(0.0, min(100.0, final_risk))), scaled_contribs
+        return pred_risk, scaled_contribs
     except Exception:
-        return 12.0, []
+        return pred_risk, []
 
+def load_tn_historical_collisions():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "tn_historical_collisions.csv")
+    if os.path.exists(path):
+        return pd.read_csv(path)
+    return pd.DataFrame()
 
+def load_tn_vehicle_share():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "tn_vehicle_share_2013.csv")
+    if os.path.exists(path):
+        return pd.read_csv(path)
+    return pd.DataFrame()
+
+def load_tn_road_type_share():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "tn_road_type_share_2013.csv")
+    if os.path.exists(path):
+        return pd.read_csv(path)
+    return pd.DataFrame()
+
+def load_tn_collision_causes():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "tn_collision_causes_2013.csv")
+    if os.path.exists(path):
+        return pd.read_csv(path)
+    return pd.DataFrame()
+
+def load_india_historical_national_stats():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "india_historical_national_stats.csv")
+    if os.path.exists(path):
+        return pd.read_csv(path)
+    return pd.DataFrame()
+
+def load_india_severity_projections():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "india_severity_projections_2005_2030.csv")
+    if os.path.exists(path):
+        return pd.read_csv(path)
+    return pd.DataFrame()
+
+def load_india_state_hotspots():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "india_state_hotspots_2025.csv")
+    if os.path.exists(path):
+        return pd.read_csv(path)
+    return pd.DataFrame()

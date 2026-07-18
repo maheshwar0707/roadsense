@@ -20,9 +20,10 @@ utils.apply_custom_css()
 # Define page structures programmatically (bypasses folders auto-navigation)
 dashboard_page = st.Page("pages/dashboard.py", title="Analytics Dashboard", icon="📊", default=True)
 risk_predictor_page = st.Page("pages/risk_predictor.py", title="Risk Predictor", icon="⚙️")
+national_report_page = st.Page("pages/national_report.py", title="National Report", icon="📈")
 
 # Register pages inside the navigation orchestrator (hiding automatic sidebar links)
-pg = st.navigation([dashboard_page, risk_predictor_page], position="hidden")
+pg = st.navigation([dashboard_page, risk_predictor_page, national_report_page], position="hidden")
 
 # --- CUSTOM SIDEBAR COMMAND CENTER HIERARCHY ---
 st.sidebar.markdown("## 🚨 RoadSense")
@@ -66,6 +67,7 @@ st.sidebar.divider()
 st.sidebar.markdown("### RoadSense Command Center")
 st.sidebar.page_link(dashboard_page, label="Analytics Dashboard", icon="📊")
 st.sidebar.page_link(risk_predictor_page, label="Risk Predictor", icon="⚙️")
+st.sidebar.page_link(national_report_page, label="National Report", icon="📈")
 
 # Execute routing to active page
 pg.run()
