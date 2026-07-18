@@ -1,4 +1,5 @@
 import streamlit as st
+import plotly.graph_objects as go
 import sys
 import os
 
@@ -19,9 +20,38 @@ utils.apply_custom_css()
 st.markdown("""
 <div style="background-color: #FF4B4B; padding: 12px; border-radius: 6px; text-align: center; margin-bottom: 20px;">
     <h2 style="color: #0A192F; margin: 0; font-family: 'Outfit', sans-serif; font-weight: 800; letter-spacing: 1px;">ROADSENSE RISK PREDICTOR</h2>
-    <p style="color: #e2e8f0; margin: 0; font-size: 0.95rem; font-weight: 600; letter-spacing: 1px;">PREDICTIVE MULTI-PARAMETER ACCIDENT SIMULATION MODEL</p>
+    <p style="color: #e2e8f0; margin: 0; font-size: 0.95rem; font-weight: 600; letter-spacing: 1px;">LOCATION-AWARE MULTI-PARAMETER ACCIDENT SIMULATION MODEL</p>
 </div>
 """, unsafe_allow_html=True)
+
+# 1. Hierarchical Filters
+active_state = st.selectbox(
+    "Active State",
+    options=["Tamil Nadu", "Chennai", "Karnataka", "Kerala", "Maharashtra"]
+)
+
+# Dynamically populate district list based on active state selection
+if active_state == "Tamil Nadu":
+    try:
+        df_dist = utils.load_district_data()
+        district_list = sorted(df_dist['District'].unique().tolist())
+    except Exception:
+        district_list = ["CHENNAI CITY"]
+elif active_state == "Chennai":
+    district_list = ["CHENNAI CITY"]
+else:
+    district_list = ["No Data Available"]
+
+selected_district = st.selectbox(
+    "Target District",
+    options=district_list,
+    index=0
+)
+
+# 2. Silent Multiplier Calculation (Keep logic, remove display context)
+rdi_multiplier, rank = utils.calculate_district_risk_index(selected_district)
+
+st.markdown("<div style='margin-bottom: 20px;'></div>", unsafe_allow_html=True)
 
 # Initialize simulator state if not present
 if "rs_weather" not in st.session_state:
@@ -109,7 +139,8 @@ if run_sim:
         'Age': age_sel,
         'Gender': gender_sel
     }
-    st.session_state.rs_risk_score = utils.calculate_predictive_risk(inputs)
+    # Weighted by the silent Regional Danger Index (RDI) multiplier in the background
+    st.session_state.rs_risk_score = utils.calculate_predictive_risk(inputs, rdi_multiplier)
     st.session_state.rs_simulated = True
 
 if st.session_state.rs_simulated:
@@ -117,14 +148,44 @@ if st.session_state.rs_simulated:
     res_col1, res_col2 = st.columns(2)
     with res_col1:
         with st.container():
-            st.metric(
-                label="Predictive Risk Score",
-                value=f"{st.session_state.rs_risk_score:.1f}%",
-                delta="Elevated Accident Danger" if st.session_state.rs_risk_score > 50 else "Safe Parameters Range",
-                delta_color="inverse" if st.session_state.rs_risk_score > 50 else "normal"
+            # Dynamic needle bar color based on risk levels
+            if st.session_state.rs_risk_score < 35:
+                bar_color = '#50C878' # Emerald Green
+            elif st.session_state.rs_risk_score <= 70:
+                bar_color = '#FB7185' # Muted Orange
+            else:
+                bar_color = '#E11D48' # Crimson Red
+
+            # Premium Speedometer Gauge Chart
+            fig_gauge = go.Figure(go.Indicator(
+                mode="gauge+number",
+                value=st.session_state.rs_risk_score,
+                domain={'x': [0, 1], 'y': [0, 1]},
+                number={'suffix': "%", 'font': {'size': 36, 'color': '#f1f5f9', 'family': 'Outfit, sans-serif'}},
+                gauge={
+                    'axis': {'range': [0, 100], 'tickwidth': 1, 'tickcolor': "#64748B"},
+                    'bar': {'color': bar_color},
+                    'bgcolor': "rgba(0,0,0,0)",
+                    'borderwidth': 2,
+                    'bordercolor': "#64748B",
+                    'steps': [
+                        {'range': [0, 35], 'color': 'rgba(80, 200, 120, 0.12)'},
+                        {'range': [35, 70], 'color': 'rgba(251, 113, 133, 0.12)'},
+                        {'range': [70, 100], 'color': 'rgba(225, 29, 72, 0.20)'}
+                    ]
+                }
+            ))
+            fig_gauge.update_layout(
+                paper_bgcolor='rgba(0,0,0,0)',
+                plot_bgcolor='rgba(0,0,0,0)',
+                margin=dict(l=20, r=20, t=10, b=10),
+                height=220
             )
+            st.plotly_chart(fig_gauge, use_container_width=True, config={'displayModeBar': False})
+            
     with res_col2:
         with st.container():
+            st.markdown("<div style='margin-top: 30px;'></div>", unsafe_allow_html=True)
             if st.session_state.rs_risk_score < 35:
                 st.success("Safe sectors traffic environment simulated.")
             elif st.session_state.rs_risk_score <= 70:

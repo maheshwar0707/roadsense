@@ -26,7 +26,7 @@ pg = st.navigation([dashboard_page, risk_predictor_page], position="hidden")
 
 # --- CUSTOM SIDEBAR COMMAND CENTER HIERARCHY ---
 st.sidebar.markdown("## 🚨 RoadSense")
-st.sidebar.caption("OPERATIONAL INTELLIGENCE UNIT")
+st.sidebar.caption("DATA ANALYSIS BY MAHESHWAR")
 st.sidebar.divider()
 
 # Global State/Region Filter (sidebar only)

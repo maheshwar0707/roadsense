@@ -17,8 +17,12 @@ import utils
 # Apply custom dark command-center CSS overrides
 utils.apply_custom_css()
 
-# Clear cache programmatically to prevent serving stale cached data
+# Clear cache programmatically on page execution to prevent serving stale layout/styles
 st.cache_data.clear()
+
+# Standardized Numeric Formatting: Full integers (no mixing)
+def format_numeric_label(val):
+    return f"{val:,}"
 
 # Retrieve selected state from global sidebar session state
 selected_state = st.session_state.get("selected_state", "Tamil Nadu")
@@ -178,26 +182,74 @@ else:
                 deaths_split = [int(total_fatalities * s) for s in shares]
                 df_deaths_vehicle = pd.DataFrame({'Vehicle': vehicles, 'Deaths': deaths_split})
                 
+                # Sort ascending by Deaths so the highest value (Two-Wheelers) is rendered first (top)
+                df_deaths_vehicle = df_deaths_vehicle.sort_values(by='Deaths', ascending=True)
+                
+                # HTML span styling to enforce Inter 12px 500-weight y-axis labels
+                df_deaths_vehicle['Vehicle_Styled'] = df_deaths_vehicle['Vehicle'].map(
+                    lambda x: f"<span style='font-family: Inter, sans-serif; font-size: 12px; font-weight: 500;'>{x}</span>"
+                )
+                
+                # Standardized numeric formatting (full integers)
+                df_deaths_vehicle['Deaths_Formatted'] = df_deaths_vehicle['Deaths'].map(format_numeric_label)
+                
                 fig_vehicle = px.bar(
                     df_deaths_vehicle,
                     x='Deaths',
-                    y='Vehicle',
-                    orientation='h',
+                    y='Vehicle_Styled',
+                    text='Deaths_Formatted',
                     color='Deaths',
-                    color_continuous_scale='Reds',
-                    text_auto=True,
+                    color_continuous_scale='YlOrRd',
+                    orientation='h',
                     template='plotly_dark'
                 )
+                # Adjusted bar width (0.5) and height (200) to balance the gap
+                fig_vehicle.update_traces(
+                    width=0.5,
+                    textposition='outside',
+                    textfont=dict(size=12)
+                )
+                # Hard-coded margin, grid, height, and paper background overrides
+                max_val_vehicle = df_deaths_vehicle['Deaths'].max()
                 fig_vehicle.update_layout(
-                    paper_bgcolor='rgba(0,0,0,0)',
-                    plot_bgcolor='rgba(0,0,0,0)',
+                    margin=dict(l=100, r=120, t=10, b=10),
+                    height=200,
+                    xaxis=dict(showgrid=False, visible=False, range=[0, max_val_vehicle * 1.30]),
+                    yaxis=dict(
+                        showgrid=False,
+                        title=None,
+                        tickfont=dict(size=12, color='#e2e8f0', family='Inter, sans-serif')
+                    ),
                     coloraxis_showscale=False,
-                    margin=dict(l=10, r=10, t=20, b=10),
-                    height=250,
-                    xaxis=dict(showgrid=False),
-                    yaxis=dict(showgrid=False)
+                    paper_bgcolor='rgba(0,0,0,0)',
+                    plot_bgcolor='rgba(0,0,0,0)'
                 )
                 st.plotly_chart(fig_vehicle, use_container_width=True, config={'displayModeBar': False})
+                
+                # Symmetrical mini KPI cards to fill visual gaps completely and beautifully
+                kpi_subcol1, kpi_subcol2 = st.columns(2)
+                with kpi_subcol1:
+                    st.markdown("""
+                    <div style="background-color: #0b1528; border-top: 3px solid #E11D48; padding: 10px; border-radius: 4px; text-align: center; margin-top: 10px;">
+                        <span style="color: #64748B; font-size: 0.7rem; font-weight: 700; display: block; margin-bottom: 2px;">2-WHEELER LETHALITY</span>
+                        <span style="color: #FB7185; font-size: 1rem; font-weight: 800;">42.46%</span>
+                    </div>
+                    """, unsafe_allow_html=True)
+                with kpi_subcol2:
+                    st.markdown("""
+                    <div style="background-color: #0b1528; border-top: 3px solid #E2E8F0; padding: 10px; border-radius: 4px; text-align: center; margin-top: 10px;">
+                        <span style="color: #64748B; font-size: 0.7rem; font-weight: 700; display: block; margin-bottom: 2px;">4-WHEELER LETHALITY</span>
+                        <span style="color: #e2e8f0; font-size: 1rem; font-weight: 800;">22.12%</span>
+                    </div>
+                    """, unsafe_allow_html=True)
+
+                # Graphical Indicator Box to fill vertical gap between charts beautifully
+                st.markdown("""
+                <div style="background-color: #0b1528; border-left: 4px solid #FF4B4B; padding: 12px; border-radius: 4px; margin-top: 15px;">
+                    <span style="color: #FB7185; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.5px; display: block; margin-bottom: 2px;">⚡ EXPOSURE NOTE</span>
+                    <span style="color: #e2e8f0; font-size: 0.8rem; font-weight: 500; line-height: 1.4;">Two-Wheelers account for 42.5% of all lives lost state-wide. Speed enforcement corridors are critical.</span>
+                </div>
+                """, unsafe_allow_html=True)
             except Exception as e:
                 st.write(f"Chart unavailable: {e}")
 
@@ -215,21 +267,21 @@ else:
                     value_name='Count'
                 )
                 
+                # Stacked colors: Fatal = Muted Crimson (#E11D48), Non-Fatal = Slate Grey (#64748B)
                 fig_stacked = px.area(
                     df_melt,
                     x='Year',
                     y='Count',
                     color='Type',
-                    color_discrete_sequence=['#FF4B4B', '#FF8D8D'],
+                    color_discrete_map={'Fatal': '#E11D48', 'Non-Fatal': '#64748B'},
                     template='plotly_dark'
                 )
                 fig_stacked.update_layout(
-                    paper_bgcolor='rgba(0,0,0,0)',
-                    plot_bgcolor='rgba(0,0,0,0)',
-                    margin=dict(l=10, r=10, t=20, b=10),
-                    height=250,
+                    margin=dict(l=20, r=120, t=20, b=20),
                     xaxis=dict(showgrid=False),
-                    yaxis=dict(showgrid=False)
+                    yaxis=dict(showgrid=False),
+                    paper_bgcolor='rgba(0,0,0,0)',
+                    plot_bgcolor='rgba(0,0,0,0)'
                 )
                 st.plotly_chart(fig_stacked, use_container_width=True, config={'displayModeBar': False})
             except Exception as e:
@@ -241,28 +293,49 @@ else:
             if selected_state == "Tamil Nadu":
                 st.markdown("### 📊 TOP DISTRICTS BY INCIDENT VOLUME", unsafe_allow_html=True)
                 try:
-                    df_dist_grouped = df_filtered.groupby('District', as_index=False)['Accidents'].sum()
+                    df_dist_grouped = df_filtered.groupby('District', as_index=False)[['Accidents', 'Fatalities']].sum()
+                    df_dist_grouped['Risk Index (%)'] = (df_dist_grouped['Fatalities'] / df_dist_grouped['Accidents'] * 100).round(2)
                     df_top = df_dist_grouped.nlargest(10, 'Accidents').sort_values(by='Accidents', ascending=True)
                     
+                    # HTML span styling to enforce Inter 12px 500-weight y-axis labels
+                    df_top['District_Styled'] = df_top['District'].map(
+                        lambda x: f"<span style='font-family: Inter, sans-serif; font-size: 12px; font-weight: 500;'>{x}</span>"
+                    )
+                    
+                    # Standardized numeric formatting (full integers)
+                    df_top['Accidents_Formatted'] = df_top['Accidents'].map(format_numeric_label)
+                    
+                    # Risk color gradient: Yellow-Orange-Red (YlOrRd) representing risk scale (highest is deep red, lowest yellow)
                     fig_top = px.bar(
                         df_top,
                         x='Accidents',
-                        y='District',
-                        orientation='h',
+                        y='District_Styled',
+                        text='Accidents_Formatted',
                         color='Accidents',
-                        color_continuous_scale='Reds',
-                        text_auto=True,
+                        color_continuous_scale='YlOrRd',
+                        orientation='h',
+                        hover_data={'District_Styled': False, 'Accidents': True, 'Risk Index (%)': ':.2f%'},
                         template='plotly_dark'
                     )
-                    fig_top.update_traces(textposition='outside')
+                    # Adjusted bar width (0.5) and height (250) for 10 vertical categories
+                    fig_top.update_traces(
+                        width=0.5,
+                        textposition='outside',
+                        textfont=dict(size=12)
+                    )
+                    # Hard-coded margin, grid, and paper background overrides
+                    max_val_top = df_top['Accidents'].max()
                     fig_top.update_layout(
-                        paper_bgcolor='rgba(0,0,0,0)',
-                        plot_bgcolor='rgba(0,0,0,0)',
+                        margin=dict(l=140, r=120, t=20, b=20),
+                        xaxis=dict(showgrid=False, visible=False, range=[0, max_val_top * 1.30]),
+                        yaxis=dict(
+                            showgrid=False,
+                            title=None,
+                            tickfont=dict(size=12, color='#e2e8f0', family='Inter, sans-serif')
+                        ),
                         coloraxis_showscale=False,
-                        margin=dict(l=10, r=20, t=20, b=10),
-                        height=250,
-                        xaxis=dict(showgrid=False),
-                        yaxis=dict(showgrid=False)
+                        paper_bgcolor='rgba(0,0,0,0)',
+                        plot_bgcolor='rgba(0,0,0,0)'
                     )
                     st.plotly_chart(fig_top, use_container_width=True, config={'displayModeBar': False})
                 except Exception as e:
@@ -272,30 +345,47 @@ else:
                 st.markdown("### ⚡ BEHAVIORAL ENFORCEMENT BURDEN", unsafe_allow_html=True)
                 try:
                     df_off = utils.load_offence_data()
+                    df_off['Offence_Styled'] = df_off['Offence'].map(
+                        lambda x: f"<span style='font-family: Inter, sans-serif; font-size: 12px; font-weight: 500;'>{x}</span>"
+                    )
+                    df_off['Cases_Formatted'] = df_off['Cases'].map(format_numeric_label)
+                    
+                    # Risk color gradient: Yellow-Orange-Red (YlOrRd) representing risk scale
                     fig_off = px.bar(
                         df_off,
                         x='Cases',
-                        y='Offence',
-                        orientation='h',
+                        y='Offence_Styled',
+                        text='Cases_Formatted',
                         color='Cases',
-                        color_continuous_scale='Reds',
-                        text_auto=True,
+                        color_continuous_scale='YlOrRd',
+                        orientation='h',
                         template='plotly_dark'
                     )
+                    # Adjusted bar width (0.5) and height (250) for vertical categories
+                    fig_off.update_traces(
+                        width=0.5,
+                        textposition='outside',
+                        textfont=dict(size=12)
+                    )
+                    # Hard-coded margin, grid, and paper background overrides
+                    max_val_off = df_off['Cases'].max()
                     fig_off.update_layout(
-                        paper_bgcolor='rgba(0,0,0,0)',
-                        plot_bgcolor='rgba(0,0,0,0)',
+                        margin=dict(l=140, r=120, t=20, b=20),
+                        xaxis=dict(showgrid=False, visible=False, range=[0, max_val_off * 1.30]),
+                        yaxis=dict(
+                            showgrid=False,
+                            title=None,
+                            tickfont=dict(size=12, color='#e2e8f0', family='Inter, sans-serif')
+                        ),
                         coloraxis_showscale=False,
-                        margin=dict(l=10, r=10, t=20, b=10),
-                        height=250,
-                        xaxis=dict(showgrid=False),
-                        yaxis=dict(showgrid=False)
+                        paper_bgcolor='rgba(0,0,0,0)',
+                        plot_bgcolor='rgba(0,0,0,0)'
                     )
                     st.plotly_chart(fig_off, use_container_width=True, config={'displayModeBar': False})
                 except Exception as e:
                     st.write(f"Chart unavailable: {e}")
 
-    # Chart 4: Raw Historical Statistics Summary (Table with Heatmap Formatting)
+    # Chart 4: Raw Historical Statistics Summary (Table with Heatmap Formatting - preserved exactly as requested)
     with grid_r2_c2:
         with st.container():
             st.markdown("### ◳ RAW HISTORICAL STATISTICS SUMMARY", unsafe_allow_html=True)
@@ -306,13 +396,13 @@ else:
                 # Calculate Severity Ratio
                 df_table['Severity Ratio (%)'] = (df_table['Lives Lost'] / df_table['Total Crashes'] * 100).round(2)
                 
-                # Apply background gradient styling to Severity Ratio column
+                # Apply background gradient styling to Severity Ratio column (with Soft White #F1F5F9 font color)
                 df_styled = df_table.sort_values(by='Year', ascending=False).style.background_gradient(
                     subset=['Severity Ratio (%)'],
-                    cmap='RdYlGn_r', # Red (high risk) to Green (low risk)
+                    cmap='RdYlGn_r', 
                     vmin=15.0,
                     vmax=30.0
-                ).format({'Severity Ratio (%)': '{:.2f}%'})
+                ).format({'Severity Ratio (%)': '{:.2f}%'}).set_properties(**{'color': '#F1F5F9'})
                 
                 st.dataframe(
                     df_styled,
@@ -321,3 +411,21 @@ else:
                 )
             except Exception as e:
                 st.write(f"Table unavailable: {e}")
+
+    # --- Reactive Dynamic Insight Box ---
+    try:
+        df_dist_idx = df_filtered.groupby('District')[['Accidents', 'Fatalities']].sum()
+        df_dist_idx['Risk Index'] = (df_dist_idx['Fatalities'] / df_dist_idx['Accidents'] * 100).round(2)
+        highest_risk_dist = df_dist_idx['Risk Index'].idxmax()
+        highest_risk_val = df_dist_idx.loc[highest_risk_dist, 'Risk Index']
+        
+        st.markdown(f"""
+        <div style="background-color: #0b1528; border: 1px solid #FF4B4B; padding: 16px; border-radius: 8px; margin-top: 25px; box-shadow: 0 0 10px rgba(255, 75, 75, 0.1);">
+            <h5 style="color: #FF4B4B; margin-top: 0px; margin-bottom: 8px; font-weight: 600;">📊 DYNAMIC EXECUTIVE INSIGHT</h5>
+            <p style="margin: 0; color: #e2e8f0; font-size: 0.95rem; line-height: 1.5;">
+                <strong>Insight</strong>: <em>{highest_risk_dist}</em> exhibits the highest localized risk index at <strong>{highest_risk_val:.2f}%</strong>. This disproportionate ratio of fatalities to total accidents highlights a critical need for targeted speed control audits and trauma stabilization facilities in this corridor.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+    except Exception:
+        pass

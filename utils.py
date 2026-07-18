@@ -175,6 +175,44 @@ def get_district_coordinates():
     }
 
 @st.cache_data
+def calculate_district_risk_index(district_name):
+    """
+    Calculates the Regional Danger Index (RDI) for a given district.
+    Based on accidents volume relative to average, and severity ratio relative to state average.
+    Returns a multiplier around 1.0.
+    """
+    df_dist = load_district_data()
+    if df_dist.empty or district_name not in df_dist['District'].values:
+        return 1.0, 0
+        
+    # Calculate ranks based on total 2023 accidents
+    df_dist['Rank'] = df_dist['Accidents_2023'].rank(ascending=False, method='min').astype(int)
+    dist_rank = int(df_dist.loc[df_dist['District'] == district_name, 'Rank'].values[0])
+    
+    # Calculations for RDI
+    total_accidents = df_dist['Accidents_2023'].sum()
+    total_deaths = df_dist['Deaths_2023'].sum()
+    avg_accidents = total_accidents / len(df_dist)
+    state_severity = total_deaths / total_accidents
+    
+    row = df_dist[df_dist['District'] == district_name]
+    dist_acc = row['Accidents_2023'].values[0]
+    dist_deaths = row['Deaths_2023'].values[0]
+    
+    dist_severity = dist_deaths / dist_acc if dist_acc > 0 else 0
+    
+    acc_share = dist_acc / avg_accidents
+    sev_mult = dist_severity / state_severity if state_severity > 0 else 1.0
+    
+    # Combined index weighted 50/50
+    rdi = (acc_share * 0.5) + (sev_mult * 0.5)
+    
+    # Bound the multiplier between 0.5 and 1.8 to prevent extreme values
+    rdi = max(0.5, min(1.8, rdi))
+    
+    return rdi, dist_rank
+
+@st.cache_data
 def load_unified_data(selected_state="Tamil Nadu"):
     """
     Creates a unified district-by-year dataset to prevent disjointed data sources.
@@ -243,7 +281,7 @@ def apply_custom_css():
     </style>
     """, unsafe_allow_html=True)
 
-def calculate_predictive_risk(inputs: dict) -> float:
+def calculate_predictive_risk(inputs: dict, rdi: float = 1.0) -> float:
     try:
         speed_score = {'Low': 30, 'Medium': 60, 'High': 90}.get(inputs.get('Speed', 'Medium'), 60)
         time_score = {'Morning': 30, 'Afternoon': 40, 'Evening': 70, 'Night': 90}.get(inputs.get('Time', 'Morning'), 40)
@@ -252,7 +290,8 @@ def calculate_predictive_risk(inputs: dict) -> float:
         area_score = {'Urban': 80, 'Rural': 55, 'Highway': 70}.get(inputs.get('Area', 'Highway'), 70)
         age_score = {'18-25': 80, '26-40': 40, '41-60': 50, '60+': 70}.get(inputs.get('Age', '26-40'), 50)
         gender_score = {'Male': 60, 'Female': 40, 'Other': 50}.get(inputs.get('Gender', 'Male'), 50)
-        total_risk = (
+        
+        base_risk = (
             (speed_score * 0.20) +
             (weather_score * 0.15) +
             (time_score * 0.15) +
@@ -261,6 +300,9 @@ def calculate_predictive_risk(inputs: dict) -> float:
             (age_score * 0.10) +
             (gender_score * 0.10)
         )
-        return float(total_risk)
+        
+        # Apply the Regional Danger Index multiplier
+        final_risk = base_risk * rdi
+        return float(max(0.0, min(100.0, final_risk)))
     except Exception:
         return 45.0
