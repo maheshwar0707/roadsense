@@ -283,13 +283,13 @@ def apply_custom_css():
 
 def calculate_predictive_risk(inputs: dict, rdi: float = 1.0) -> float:
     try:
-        speed_score = {'Low': 30, 'Medium': 60, 'High': 90}.get(inputs.get('Speed', 'Medium'), 60)
-        time_score = {'Morning': 30, 'Afternoon': 40, 'Evening': 70, 'Night': 90}.get(inputs.get('Time', 'Morning'), 40)
-        weather_score = {'Clear': 10, 'Rainy': 50, 'Foggy': 80, 'Snowy': 100}.get(inputs.get('Weather', 'Clear'), 10)
-        vehicle_score = {'Car': 40, 'Bike': 85, 'Truck': 75, 'Bus': 50}.get(inputs.get('Vehicle', 'Car'), 40)
-        area_score = {'Urban': 80, 'Rural': 55, 'Highway': 70}.get(inputs.get('Area', 'Highway'), 70)
-        age_score = {'18-25': 80, '26-40': 40, '41-60': 50, '60+': 70}.get(inputs.get('Age', '26-40'), 50)
-        gender_score = {'Male': 60, 'Female': 40, 'Other': 50}.get(inputs.get('Gender', 'Male'), 50)
+        speed_score = {'Low': 5, 'Medium': 15, 'High': 35}.get(inputs.get('Speed', 'Medium'), 15)
+        time_score = {'Morning': 5, 'Afternoon': 8, 'Evening': 20, 'Night': 30}.get(inputs.get('Time', 'Morning'), 8)
+        weather_score = {'Clear': 2, 'Rainy': 15, 'Foggy': 25, 'Snowy': 35}.get(inputs.get('Weather', 'Clear'), 2)
+        vehicle_score = {'Car': 10, 'Bike': 28, 'Truck': 22, 'Bus': 14}.get(inputs.get('Vehicle', 'Car'), 10)
+        area_score = {'Urban': 25, 'Rural': 12, 'Highway': 20}.get(inputs.get('Area', 'Highway'), 20)
+        age_score = {'18-25': 25, '26-40': 10, '41-60': 15, '60+': 20}.get(inputs.get('Age', '26-40'), 10)
+        gender_score = {'Male': 15, 'Female': 8, 'Other': 12}.get(inputs.get('Gender', 'Male'), 15)
         
         base_risk = (
             (speed_score * 0.20) +
@@ -305,4 +305,42 @@ def calculate_predictive_risk(inputs: dict, rdi: float = 1.0) -> float:
         final_risk = base_risk * rdi
         return float(max(0.0, min(100.0, final_risk)))
     except Exception:
-        return 45.0
+        return 12.0
+
+def calculate_risk_factors(inputs: dict, rdi: float = 1.0):
+    try:
+        speed_score = {'Low': 5, 'Medium': 15, 'High': 35}.get(inputs.get('Speed', 'Medium'), 15)
+        time_score = {'Morning': 5, 'Afternoon': 8, 'Evening': 20, 'Night': 30}.get(inputs.get('Time', 'Morning'), 8)
+        weather_score = {'Clear': 2, 'Rainy': 15, 'Foggy': 25, 'Snowy': 35}.get(inputs.get('Weather', 'Clear'), 2)
+        vehicle_score = {'Car': 10, 'Bike': 28, 'Truck': 22, 'Bus': 14}.get(inputs.get('Vehicle', 'Car'), 10)
+        area_score = {'Urban': 25, 'Rural': 12, 'Highway': 20}.get(inputs.get('Area', 'Highway'), 20)
+        age_score = {'18-25': 25, '26-40': 10, '41-60': 15, '60+': 20}.get(inputs.get('Age', '26-40'), 10)
+        gender_score = {'Male': 15, 'Female': 8, 'Other': 12}.get(inputs.get('Gender', 'Male'), 15)
+        
+        contribs = [
+            (f"Speed Limit: {inputs.get('Speed')}", speed_score * 0.20),
+            (f"Weather: {inputs.get('Weather')}", weather_score * 0.15),
+            (f"Travel Time: {inputs.get('Time')}", time_score * 0.15),
+            (f"Vehicle Type: {inputs.get('Vehicle')}", vehicle_score * 0.15),
+            (f"Roadway Area: {inputs.get('Area')}", area_score * 0.15),
+            (f"Driver Age: {inputs.get('Age')}", age_score * 0.10),
+            (f"Driver Gender: {inputs.get('Gender')}", gender_score * 0.10)
+        ]
+        
+        base_risk = sum(c[1] for c in contribs)
+        final_risk = base_risk * rdi
+        
+        scaled_contribs = []
+        for name, base_val in contribs:
+            scaled_contribs.append({'name': name, 'impact': base_val * rdi})
+            
+        if rdi != 1.0:
+            location_impact = base_risk * (rdi - 1.0)
+            scaled_contribs.append({'name': f"Regional Danger Index multiplier ({rdi:.2f}x)", 'impact': location_impact})
+            
+        scaled_contribs = sorted(scaled_contribs, key=lambda x: x['impact'], reverse=True)
+        return float(max(0.0, min(100.0, final_risk))), scaled_contribs
+    except Exception:
+        return 12.0, []
+
+
