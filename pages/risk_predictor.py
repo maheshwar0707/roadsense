@@ -24,32 +24,14 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# 1. Hierarchical Filters
-active_state = st.selectbox(
-    "Active State",
-    options=[
-        "Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", 
-        "Assam", "Bihar", "Chandigarh", "Chhattisgarh", 
-        "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Goa", "Gujarat", 
-        "Haryana", "Himachal Pradesh", "Jammu and Kashmir", "Jharkhand", 
-        "Karnataka", "Kerala", "Ladakh", "Lakshadweep", "Madhya Pradesh", 
-        "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Odisha", 
-        "Puducherry", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", 
-        "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal"
-    ]
-)
+# 1. Hierarchical Filters (Dynamic State Selection)
+active_state = st.session_state.get("selected_state", "Tamil Nadu")
 
-# Dynamically populate district list based on active state selection
-if active_state == "Tamil Nadu":
-    try:
-        df_dist = utils.load_district_data()
-        district_list = sorted(df_dist['District'].unique().tolist())
-    except Exception:
-        district_list = ["CHENNAI CITY"]
-elif active_state == "Chennai":
-    district_list = ["CHENNAI CITY"]
-else:
-    district_list = ["No Data Available"]
+try:
+    df_state_data = utils.load_unified_data(active_state)
+    district_list = sorted(df_state_data['District'].unique().tolist())
+except Exception:
+    district_list = ["All"]
 
 selected_district = st.selectbox(
     "Target District",
@@ -58,7 +40,7 @@ selected_district = st.selectbox(
 )
 
 # 2. Silent Multiplier Calculation (Keep logic, remove display context)
-rdi_multiplier, rank = utils.calculate_district_risk_index(selected_district)
+rdi_multiplier, rank = utils.calculate_district_risk_index(selected_district, active_state)
 
 st.markdown("<div style='margin-bottom: 20px;'></div>", unsafe_allow_html=True)
 

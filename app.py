@@ -54,10 +54,7 @@ if "prev_selected_state" not in st.session_state:
 
 if st.session_state.prev_selected_state != selected_state:
     st.session_state.prev_selected_state = selected_state
-    if selected_state in ["Tamil Nadu"]:
-        st.session_state.selected_district = "All"
-    else:
-        st.session_state.selected_district = "No Data Available"
+    st.session_state.selected_district = "All"
 
 # Initialize selected_district state if not present to ensure persistence
 if "selected_district" not in st.session_state:

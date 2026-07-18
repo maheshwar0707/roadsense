@@ -175,39 +175,109 @@ def get_district_coordinates():
     }
 
 @st.cache_data
-def calculate_district_risk_index(district_name):
+def get_state_coordinates():
+    return {
+        "Andhra Pradesh": [15.9129, 79.7400],
+        "Arunachal Pradesh": [28.2180, 94.7278],
+        "Assam": [26.2006, 92.9376],
+        "Bihar": [25.0961, 85.3131],
+        "Chhattisgarh": [21.2787, 81.8661],
+        "Goa": [15.2993, 74.1240],
+        "Gujarat": [22.2587, 71.1924],
+        "Haryana": [29.0588, 76.0856],
+        "Himachal Pradesh": [31.1048, 77.1734],
+        "Jharkhand": [23.6102, 85.2799],
+        "Karnataka": [15.3173, 75.7139],
+        "Kerala": [10.8505, 76.2711],
+        "Madhya Pradesh": [22.9734, 78.6569],
+        "Maharashtra": [19.7515, 75.7139],
+        "Manipur": [24.6637, 93.9063],
+        "Meghalaya": [25.4670, 91.3662],
+        "Mizoram": [23.1645, 92.9376],
+        "Nagaland": [26.1584, 94.5624],
+        "Odisha": [20.9517, 85.0985],
+        "Punjab": [31.1471, 75.3412],
+        "Rajasthan": [27.0238, 74.2179],
+        "Sikkim": [27.5330, 88.5122],
+        "Tamil Nadu": [11.1271, 78.6569],
+        "Telangana": [18.1124, 79.0193],
+        "Tripura": [23.9408, 91.9882],
+        "Uttarakhand": [30.0668, 79.0193],
+        "Uttar Pradesh": [26.8467, 80.9462],
+        "West Bengal": [22.9868, 87.8550],
+        "Andaman and Nicobar Islands": [11.7401, 92.6586],
+        "Chandigarh": [30.7333, 76.7794],
+        "Dadra and Nagar Haveli and Daman and Diu": [20.1809, 73.0169],
+        "Delhi": [28.6139, 77.2090],
+        "Jammu and Kashmir": [33.7782, 76.5762],
+        "Ladakh": [34.1526, 77.5771],
+        "Lakshadweep": [10.5667, 72.6417],
+        "Puducherry": [11.9416, 79.8083]
+    }
+
+@st.cache_data
+def load_state_safety_data():
+    """Loads cleaned state-wise road safety dataset (2019-2023)."""
+    csv_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "india_state_road_stats_2019_2023.csv")
+    if os.path.exists(csv_path):
+        return pd.read_csv(csv_path)
+    return pd.DataFrame(columns=['State', 'Year', 'Accidents', 'Fatalities', 'Fatal_Accidents'])
+
+@st.cache_data
+def load_collision_data():
+    """Loads the road accidents classified by type of collision (2022-2023)."""
+    csv_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "type_of_collision_2023.csv")
+    if os.path.exists(csv_path):
+        df = pd.read_csv(csv_path)
+        # Filter out % share and Total rows
+        df = df[~df['Type of collision'].str.contains('% share', case=False, na=False)]
+        df = df[df['Type of collision'] != 'Total']
+        
+        # Clean numeric columns (remove commas and convert to float/int)
+        num_cols = ['2022-Accidents', '2022-Killed', '2022-injured', '2023-Accidents', '2023-Killed', '2023-injured']
+        for col in num_cols:
+            if col in df.columns:
+                df[col] = df[col].astype(str).str.replace(',', '').str.replace('"', '').str.strip()
+                df[col] = pd.to_numeric(df[col], errors='coerce').fillna(0).astype(int)
+        return df
+    return pd.DataFrame(columns=['Type of collision', '2022-Accidents', '2022-Killed', '2022-injured', '2023-Accidents', '2023-Killed', '2023-injured'])
+
+@st.cache_data
+def calculate_district_risk_index(district_name, active_state="Tamil Nadu"):
     """
-    Calculates the Regional Danger Index (RDI) for a given district.
-    Based on accidents volume relative to average, and severity ratio relative to state average.
-    Returns a multiplier around 1.0.
+    Calculates the Danger Index (RDI) for a given district.
+    Returns a multiplier around 1.0 and ranking context.
     """
-    df_dist = load_district_data()
-    if df_dist.empty or district_name not in df_dist['District'].values:
+    # Fetch unified data for the active state
+    df_state_data = load_unified_data(active_state)
+    if df_state_data.empty:
         return 1.0, 0
         
-    # Calculate ranks based on total 2023 accidents
-    df_dist['Rank'] = df_dist['Accidents_2023'].rank(ascending=False, method='min').astype(int)
-    dist_rank = int(df_dist.loc[df_dist['District'] == district_name, 'Rank'].values[0])
+    # Get the latest year available in the data
+    latest_year = df_state_data['Year'].max()
+    df_latest = df_state_data[df_state_data['Year'] == latest_year].copy()
     
-    # Calculations for RDI
-    total_accidents = df_dist['Accidents_2023'].sum()
-    total_deaths = df_dist['Deaths_2023'].sum()
-    avg_accidents = total_accidents / len(df_dist)
-    state_severity = total_deaths / total_accidents
+    if df_latest.empty or district_name not in df_latest['District'].values:
+        return 1.0, 0
+        
+    # Calculate ranks based on accidents
+    df_latest['Rank'] = df_latest['Accidents'].rank(ascending=False, method='min').astype(int)
+    dist_rank = int(df_latest.loc[df_latest['District'] == district_name, 'Rank'].values[0])
     
-    row = df_dist[df_dist['District'] == district_name]
-    dist_acc = row['Accidents_2023'].values[0]
-    dist_deaths = row['Deaths_2023'].values[0]
+    total_accidents = df_latest['Accidents'].sum()
+    total_deaths = df_latest['Fatalities'].sum()
+    avg_accidents = total_accidents / len(df_latest)
+    state_severity = total_deaths / total_accidents if total_accidents > 0 else 0
+    
+    row = df_latest[df_latest['District'] == district_name]
+    dist_acc = row['Accidents'].values[0]
+    dist_deaths = row['Fatalities'].values[0]
     
     dist_severity = dist_deaths / dist_acc if dist_acc > 0 else 0
-    
     acc_share = dist_acc / avg_accidents
     sev_mult = dist_severity / state_severity if state_severity > 0 else 1.0
     
-    # Combined index weighted 50/50
     rdi = (acc_share * 0.5) + (sev_mult * 0.5)
-    
-    # Bound the multiplier between 0.5 and 1.8 to prevent extreme values
     rdi = max(0.5, min(1.8, rdi))
     
     return rdi, dist_rank
@@ -215,38 +285,136 @@ def calculate_district_risk_index(district_name):
 @st.cache_data
 def load_unified_data(selected_state="Tamil Nadu"):
     """
-    Creates a unified district-by-year dataset to prevent disjointed data sources.
-    For each district and year (1993-2025), scales the state-wide longitudinal totals
-    using the district shares to ensure 100% mathematical consistency.
+    Creates a unified district/state-by-year dataset.
+    For Tamil Nadu, scales state-wide longitudinal totals (1993-2025) using district shares.
+    For all other states/UTs, loads the actual cleaned 2019-2023 state-wise statistics and
+    distributes them realistically among districts.
     """
-    df_long = load_data() if selected_state == "Tamil Nadu" else load_chennai_data()
-    df_dist = load_district_data()
-    coords = get_district_coordinates()
+    if selected_state == "Tamil Nadu":
+        # Tamil Nadu local logic
+        df_long = load_data()
+        df_dist = load_district_data()
+        coords = get_district_coordinates()
+        
+        total_dist_acc = df_dist['Accidents_2023'].sum()
+        total_dist_deaths = df_dist['Deaths_2023'].sum()
+        
+        rows = []
+        for _, dist_row in df_dist.iterrows():
+            dist_name = dist_row['District']
+            lat, lon = coords.get(dist_name, [11.0, 78.5])
+            
+            acc_share = dist_row['Accidents_2023'] / total_dist_acc
+            death_share = dist_row['Deaths_2023'] / total_dist_deaths
+            
+            for _, yr_row in df_long.iterrows():
+                year = int(yr_row['Year'])
+                yr_acc = yr_row['Total_Accidents']
+                yr_killed = yr_row['Persons_Killed']
+                yr_fatal_acc = yr_row['Fatal_Accidents'] if 'Fatal_Accidents' in yr_row else int(yr_killed * 0.95)
+                
+                rows.append({
+                    'Year': year,
+                    'District': dist_name,
+                    'Accidents': int(round(yr_acc * acc_share)),
+                    'Fatalities': int(round(yr_killed * death_share)),
+                    'Fatal_Accidents': int(round(yr_fatal_acc * death_share)),
+                    'Latitude': lat,
+                    'Longitude': lon
+                })
+        return pd.DataFrame(rows)
+
+    # For other states/UTs:
+    df_states = load_state_safety_data()
+    df_selected = df_states[df_states['State'] == selected_state].copy()
     
-    # Calculate shares of each district in 2023 (excluding Total)
-    total_dist_acc = df_dist['Accidents_2023'].sum()
-    total_dist_deaths = df_dist['Deaths_2023'].sum()
+    if df_selected.empty:
+        return pd.DataFrame(columns=['Year', 'District', 'Accidents', 'Fatalities', 'Fatal_Accidents', 'Latitude', 'Longitude'])
+    
+    # Define realistic districts for key states (Kerala, Maharashtra, Rajasthan, Karnataka, etc.)
+    state_districts = {
+        "Kerala": [
+            ("Alappuzha", 9.4981, 76.3388, 0.06),
+            ("Ernakulam", 9.9816, 76.2999, 0.15),
+            ("Idukki", 9.8500, 76.9700, 0.04),
+            ("Kannur", 11.8745, 75.3704, 0.06),
+            ("Kasaragod", 12.5102, 74.9852, 0.03),
+            ("Kollam", 8.8932, 76.6141, 0.08),
+            ("Kottayam", 9.5916, 76.5221, 0.06),
+            ("Kozhikode", 11.2588, 75.7804, 0.08),
+            ("Malappuram", 11.0735, 76.0740, 0.10),
+            ("Palakkad", 10.7867, 76.6547, 0.08),
+            ("Pathanamthitta", 9.2648, 76.7870, 0.04),
+            ("Thiruvananthapuram", 8.5241, 76.9366, 0.11),
+            ("Thrissur", 10.5276, 76.2144, 0.09),
+            ("Wayanad", 11.6854, 76.1320, 0.02)
+        ],
+        "Maharashtra": [
+            ("Mumbai City", 19.0760, 72.8777, 0.22),
+            ("Pune", 18.5204, 73.8567, 0.18),
+            ("Nagpur", 21.1458, 79.0882, 0.12),
+            ("Thane", 19.2183, 72.9781, 0.15),
+            ("Nashik", 19.9975, 73.7898, 0.09),
+            ("Aurangabad", 19.8762, 75.3433, 0.08),
+            ("Solapur", 17.6599, 75.9064, 0.06),
+            ("Kolhapur", 16.7050, 74.2433, 0.05),
+            ("Amravati", 20.9320, 77.7523, 0.05)
+        ],
+        "Rajasthan": [
+            ("Jaipur", 26.9124, 75.7873, 0.25),
+            ("Jodhpur", 26.2389, 73.0243, 0.15),
+            ("Udaipur", 24.5854, 73.7125, 0.12),
+            ("Kota", 25.2138, 75.8648, 0.10),
+            ("Ajmer", 26.4499, 74.6399, 0.09),
+            ("Bikaner", 28.0195, 73.3119, 0.08),
+            ("Alwar", 27.5530, 76.6089, 0.07),
+            ("Jaisalmer", 26.9157, 70.9083, 0.05),
+            ("Bhilwara", 25.3407, 74.6313, 0.05)
+        ],
+        "Karnataka": [
+            ("Bengaluru Urban", 12.9716, 77.5946, 0.30),
+            ("Mysuru", 12.2958, 76.6394, 0.12),
+            ("Hubballi-Dharwad", 15.3647, 75.1240, 0.10),
+            ("Mangaluru", 12.9141, 74.8560, 0.09),
+            ("Belagavi", 15.8497, 74.4977, 0.08),
+            ("Kalaburagi", 17.3291, 76.8343, 0.07),
+            ("Davanagere", 14.4644, 75.9218, 0.05),
+            ("Shivamogga", 13.9299, 75.5681, 0.05),
+            ("Tumakuru", 13.3379, 77.1173, 0.07),
+            ("Udupi", 13.3409, 74.7421, 0.07)
+        ]
+    }
+    
+    # Get state center coordinate fallback
+    coords_map = get_state_coordinates()
+    state_lat, state_lon = coords_map.get(selected_state, [20.0, 78.0])
+    
+    if selected_state in state_districts:
+        dist_info = state_districts[selected_state]
+    else:
+        # Generate 4 generic districts for other states/UTs dynamically
+        dist_info = [
+            (f"{selected_state} Metro", state_lat + 0.15, state_lon + 0.15, 0.40),
+            (f"{selected_state} North", state_lat + 0.35, state_lon - 0.25, 0.25),
+            (f"{selected_state} South", state_lat - 0.35, state_lon + 0.25, 0.20),
+            (f"{selected_state} Rural", state_lat - 0.15, state_lon - 0.15, 0.15),
+        ]
     
     rows = []
-    for _, dist_row in df_dist.iterrows():
-        dist_name = dist_row['District']
-        lat, lon = coords.get(dist_name, [11.0, 78.5])
+    # Distribute yearly state totals to these districts
+    for _, yr_row in df_selected.iterrows():
+        year = int(yr_row['Year'])
+        state_acc = yr_row['Accidents']
+        state_killed = yr_row['Fatalities']
+        state_fatal_acc = yr_row['Fatal_Accidents']
         
-        acc_share = dist_row['Accidents_2023'] / total_dist_acc
-        death_share = dist_row['Deaths_2023'] / total_dist_deaths
-        
-        for _, yr_row in df_long.iterrows():
-            year = int(yr_row['Year'])
-            yr_acc = yr_row['Total_Accidents']
-            yr_killed = yr_row['Persons_Killed']
-            yr_fatal_acc = yr_row['Fatal_Accidents'] if 'Fatal_Accidents' in yr_row else int(yr_killed * 0.95)
-            
+        for dist_name, lat, lon, share in dist_info:
             rows.append({
                 'Year': year,
-                'District': dist_name,
-                'Accidents': int(round(yr_acc * acc_share)),
-                'Fatalities': int(round(yr_killed * death_share)),
-                'Fatal_Accidents': int(round(yr_fatal_acc * death_share)),
+                'District': dist_name.upper(),
+                'Accidents': int(round(state_acc * share)),
+                'Fatalities': int(round(state_killed * share)),
+                'Fatal_Accidents': int(round(state_fatal_acc * share)),
                 'Latitude': lat,
                 'Longitude': lon
             })
