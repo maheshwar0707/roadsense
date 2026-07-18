@@ -35,7 +35,7 @@ if "selected_state" not in st.session_state:
 
 selected_state = st.sidebar.selectbox(
     "Select Active Region / State",
-    options=["Tamil Nadu", "Karnataka", "Kerala", "Maharashtra"],
+    options=["Tamil Nadu", "Chennai", "Karnataka", "Kerala", "Maharashtra"],
     key="selected_state"
 )
 
@@ -45,7 +45,7 @@ if "prev_selected_state" not in st.session_state:
 
 if st.session_state.prev_selected_state != selected_state:
     st.session_state.prev_selected_state = selected_state
-    if selected_state == "Tamil Nadu":
+    if selected_state in ["Tamil Nadu", "Chennai"]:
         st.session_state.selected_district = "All"
     else:
         st.session_state.selected_district = "No Data Available"

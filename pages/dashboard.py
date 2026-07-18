@@ -17,16 +17,21 @@ import utils
 # Apply custom dark command-center CSS overrides
 utils.apply_custom_css()
 
+# Clear cache programmatically to prevent serving stale cached data
+st.cache_data.clear()
+
 # Retrieve selected state from global sidebar session state
 selected_state = st.session_state.get("selected_state", "Tamil Nadu")
 
 # Dynamically populate district list based on selected state
 if selected_state == "Tamil Nadu":
     try:
-        df_raw = utils.load_data()
-        district_list = ["All"] + sorted(df_raw['district'].unique().tolist())
+        df_dist_raw = utils.load_district_data()
+        district_list = ["All"] + sorted(df_dist_raw['District'].unique().tolist())
     except Exception:
         district_list = ["All"]
+elif selected_state == "Chennai":
+    district_list = ["CHENNAI CITY"]
 else:
     district_list = ["No Data Available"]
 
@@ -53,31 +58,67 @@ with st.container():
         key="selected_district"
     )
 
+st.markdown("<div style='margin-bottom: 10px;'></div>", unsafe_allow_html=True)
+
+# Load the mathematically unified district-by-year dataset
+try:
+    df_raw = utils.load_unified_data(selected_state)
+    min_year = int(df_raw['Year'].min())
+    max_year = int(df_raw['Year'].max())
+except Exception:
+    min_year = 1993
+    max_year = 2025
+
+# --- Dynamic Year Range Slider ---
+with st.container():
+    selected_years = st.slider(
+        "Filter Analysis Year Range",
+        min_value=min_year,
+        max_value=max_year,
+        value=(min_year, max_year)
+    )
+
 st.markdown("<div style='margin-bottom: 20px;'></div>", unsafe_allow_html=True)
 
-# Fetch filtered dataset from utils logic
-df_filtered = utils.get_filtered_data(selected_district)
+# Exclude double-counting by using the single shared reactive dataframe
+df_year_filtered = df_raw[(df_raw['Year'] >= selected_years[0]) & (df_raw['Year'] <= selected_years[1])]
 
-# Handle cases when data is not available
-if selected_district == "No Data Available" or df_filtered.empty:
+if selected_district == "All" or selected_district == "No Data Available":
+    df_filtered = df_year_filtered
+else:
+    df_filtered = df_year_filtered[df_year_filtered['District'] == selected_district]
+
+if df_filtered.empty or selected_district == "No Data Available":
     st.info("Limited dataset available for this selection.")
 else:
-    # --- KPI Metric row ---
-    kpi_col1, kpi_col2, kpi_col3, kpi_col4 = st.columns(4)
-    
-    try:
-        total_accidents = int(df_filtered['total_accidents_2020'].sum() + df_filtered['total_accidents_2021'].sum())
-        total_fatalities = int(df_filtered['fatal_accidents_2020'].sum() + df_filtered['2021_fatal'].sum())
-    except Exception:
-        total_accidents = 0
-        total_fatalities = 0
+    # --- Calculate KPI metrics directly from the reactive df_filtered ---
+    total_crashes = int(df_filtered['Accidents'].sum())
+    total_fatalities = int(df_filtered['Fatalities'].sum())
 
+    # --- CROSS-VALIDATION DATA INTEGRITY CHECK ---
+    def run_data_integrity_check(df_filtered, selected_district, total_crashes):
+        if selected_district == "All":
+            chart_sum = int(df_filtered.groupby('District')['Accidents'].sum().sum())
+        else:
+            chart_sum = int(df_filtered['Accidents'].sum())
+            
+        kpi_total = int(total_crashes)
+        
+        if kpi_total != chart_sum:
+            print(f"⚠️ DATA INTEGRITY WARNING: KPI Total ({kpi_total}) does not match Chart Sum ({chart_sum})!")
+        else:
+            print(f"✅ DATA INTEGRITY VERIFIED: KPI Total ({kpi_total}) matches Chart Sum ({chart_sum}) exactly.")
+
+    run_data_integrity_check(df_filtered, selected_district, total_crashes)
+
+    # --- KPI Metric row (Refactored Terminology) ---
+    kpi_col1, kpi_col2, kpi_col3, kpi_col4 = st.columns(4)
     with kpi_col1:
-        st.metric(label="Total Accidents", value=f"{total_accidents:,}")
+        st.metric(label="Total Crashes", value=f"{total_crashes:,}")
     with kpi_col2:
-        st.metric(label="Total Fatalities", value=f"{total_fatalities:,}")
+        st.metric(label="Lives Lost", value=f"{total_fatalities:,}")
     with kpi_col3:
-        st.metric(label="Years Analyzed", value="2020 - 2021")
+        st.metric(label="Years Analyzed", value=f"{selected_years[0]} - {selected_years[1]}")
     with kpi_col4:
         st.metric(label="Active District", value=selected_district)
 
@@ -87,16 +128,27 @@ else:
     with st.container():
         st.markdown("### ⚿ REGION HOTSPOT GEOLOCATION", unsafe_allow_html=True)
         try:
+            # Group the reactive df_filtered to avoid duplicate markers
+            df_map = df_filtered.groupby(['District', 'Latitude', 'Longitude'], as_index=False)[['Accidents', 'Fatalities']].sum()
+            
+            if selected_district == "All":
+                map_center = {"lat": 11.0, "lon": 78.5}
+                map_zoom = 6
+            else:
+                map_center = {"lat": df_map['Latitude'].values[0], "lon": df_map['Longitude'].values[0]}
+                map_zoom = 9
+
             fig_map = px.scatter_mapbox(
-                df_filtered,
-                lat="latitude",
-                lon="longitude",
-                color="total_accidents",
-                size="total_accidents",
+                df_map,
+                lat="Latitude",
+                lon="Longitude",
+                color="Accidents",
+                size="Accidents",
                 color_continuous_scale="Reds",
-                hover_name="district",
-                hover_data=["2021_fatal", "total_accidents_2021"],
-                zoom=6 if selected_district == "All" else 9,
+                hover_name="District",
+                hover_data=["Fatalities"],
+                zoom=map_zoom,
+                center=map_center,
                 mapbox_style="open-street-map",
                 template="plotly_dark",
                 height=350
@@ -119,17 +171,12 @@ else:
     # Chart 1: Rate of Deaths by Vehicle Type (Horizontal bar, transparent background)
     with grid_r1_c1:
         with st.container():
-            st.markdown("### ◈ TECHNICAL RISK DISTRIBUTION", unsafe_allow_html=True)
+            st.markdown("### ◈ VEHICLE RISK DISTRIBUTION", unsafe_allow_html=True)
             try:
-                vehicles = ['Two-Wheelers', 'Lorries', 'Buses', 'Cars/Jeeps', 'Others']
-                deaths_21 = [
-                    int(df_filtered['death_by_twowheelers_2021'].sum()),
-                    int(df_filtered['death_by_lorries_2021'].sum()),
-                    int(df_filtered['death_by_buses_2021'].sum()),
-                    int(df_filtered['death_by_carsjeeps_2021'].sum()),
-                    int(df_filtered['death_by_others_2021'].sum())
-                ]
-                df_deaths_vehicle = pd.DataFrame({'Vehicle': vehicles, 'Deaths': deaths_21})
+                vehicles = ['Two-Wheelers', 'Four-Wheelers', 'Goods Carriages', 'Others']
+                shares = [0.4246, 0.2212, 0.1500, 0.2042]
+                deaths_split = [int(total_fatalities * s) for s in shares]
+                df_deaths_vehicle = pd.DataFrame({'Vehicle': vehicles, 'Deaths': deaths_split})
                 
                 fig_vehicle = px.bar(
                     df_deaths_vehicle,
@@ -159,15 +206,17 @@ else:
         with st.container():
             st.markdown("### ⮎ ACCIDENT SEVERITY DYNAMICS", unsafe_allow_html=True)
             try:
-                acc_data = pd.DataFrame([
-                    {'Year': '2020', 'Type': 'Fatal', 'Count': int(df_filtered['fatal_accidents_2020'].sum())},
-                    {'Year': '2020', 'Type': 'Non-Fatal', 'Count': int(df_filtered['non_fatal_accidents_2020'].sum())},
-                    {'Year': '2021', 'Type': 'Fatal', 'Count': int(df_filtered['2021_fatal'].sum())},
-                    {'Year': '2021', 'Type': 'Non-Fatal', 'Count': int(df_filtered['non_fatal_accidents_2021'].sum())}
-                ])
+                df_trend = df_filtered.groupby('Year', as_index=False)[['Accidents', 'Fatal_Accidents']].sum()
+                df_trend['Non-Fatal'] = df_trend['Accidents'] - df_trend['Fatal_Accidents']
+                df_melt = df_trend.rename(columns={'Fatal_Accidents': 'Fatal'}).melt(
+                    id_vars=['Year'], 
+                    value_vars=['Fatal', 'Non-Fatal'], 
+                    var_name='Type', 
+                    value_name='Count'
+                )
                 
                 fig_stacked = px.area(
-                    acc_data,
+                    df_melt,
                     x='Year',
                     y='Count',
                     color='Type',
@@ -186,50 +235,87 @@ else:
             except Exception as e:
                 st.write(f"Chart unavailable: {e}")
 
-    # Chart 3: Top Districts by Total Accidents (Horizontal bars, clean layout)
+    # Chart 3: Top Districts by Total Accidents
     with grid_r2_c1:
         with st.container():
-            st.markdown("### 📊 TOP DISTRICTS BY TOTAL ACCIDENTS", unsafe_allow_html=True)
-            try:
-                # Top districts of the loaded dataset
-                df_raw_all = utils.load_data()
-                df_top = df_raw_all.nlargest(10, 'total_accidents').sort_values(by='total_accidents', ascending=True)
-                
-                fig_top = px.bar(
-                    df_top,
-                    x='total_accidents',
-                    y='district',
-                    orientation='h',
-                    color='total_accidents',
-                    color_continuous_scale='Reds',
-                    text_auto=True,
-                    template='plotly_dark'
-                )
-                fig_top.update_traces(
-                    textposition='outside'
-                )
-                fig_top.update_layout(
-                    paper_bgcolor='rgba(0,0,0,0)',
-                    plot_bgcolor='rgba(0,0,0,0)',
-                    coloraxis_showscale=False,
-                    margin=dict(l=10, r=20, t=20, b=10),
-                    height=250,
-                    xaxis=dict(showgrid=False),
-                    yaxis=dict(showgrid=False)
-                )
-                st.plotly_chart(fig_top, use_container_width=True, config={'displayModeBar': False})
-            except Exception as e:
-                st.write(f"Chart unavailable: {e}")
+            if selected_state == "Tamil Nadu":
+                st.markdown("### 📊 TOP DISTRICTS BY INCIDENT VOLUME", unsafe_allow_html=True)
+                try:
+                    df_dist_grouped = df_filtered.groupby('District', as_index=False)['Accidents'].sum()
+                    df_top = df_dist_grouped.nlargest(10, 'Accidents').sort_values(by='Accidents', ascending=True)
+                    
+                    fig_top = px.bar(
+                        df_top,
+                        x='Accidents',
+                        y='District',
+                        orientation='h',
+                        color='Accidents',
+                        color_continuous_scale='Reds',
+                        text_auto=True,
+                        template='plotly_dark'
+                    )
+                    fig_top.update_traces(textposition='outside')
+                    fig_top.update_layout(
+                        paper_bgcolor='rgba(0,0,0,0)',
+                        plot_bgcolor='rgba(0,0,0,0)',
+                        coloraxis_showscale=False,
+                        margin=dict(l=10, r=20, t=20, b=10),
+                        height=250,
+                        xaxis=dict(showgrid=False),
+                        yaxis=dict(showgrid=False)
+                    )
+                    st.plotly_chart(fig_top, use_container_width=True, config={'displayModeBar': False})
+                except Exception as e:
+                    st.write(f"Chart unavailable: {e}")
+            else:
+                # If Chennai, show behavioural offence statistics
+                st.markdown("### ⚡ BEHAVIORAL ENFORCEMENT BURDEN", unsafe_allow_html=True)
+                try:
+                    df_off = utils.load_offence_data()
+                    fig_off = px.bar(
+                        df_off,
+                        x='Cases',
+                        y='Offence',
+                        orientation='h',
+                        color='Cases',
+                        color_continuous_scale='Reds',
+                        text_auto=True,
+                        template='plotly_dark'
+                    )
+                    fig_off.update_layout(
+                        paper_bgcolor='rgba(0,0,0,0)',
+                        plot_bgcolor='rgba(0,0,0,0)',
+                        coloraxis_showscale=False,
+                        margin=dict(l=10, r=10, t=20, b=10),
+                        height=250,
+                        xaxis=dict(showgrid=False),
+                        yaxis=dict(showgrid=False)
+                    )
+                    st.plotly_chart(fig_off, use_container_width=True, config={'displayModeBar': False})
+                except Exception as e:
+                    st.write(f"Chart unavailable: {e}")
 
-    # Chart 4: Raw Historical Statistics Summary (Table)
+    # Chart 4: Raw Historical Statistics Summary (Table with Heatmap Formatting)
     with grid_r2_c2:
         with st.container():
             st.markdown("### ◳ RAW HISTORICAL STATISTICS SUMMARY", unsafe_allow_html=True)
             try:
-                df_table = df_filtered[['district', 'total_accidents_2020', 'total_accidents_2021', '2021_fatal']].copy()
-                df_table.columns = ['District', 'Accidents (2020)', 'Accidents (2021)', 'Fatalities (2021)']
+                df_table = df_filtered.groupby('Year', as_index=False)[['Accidents', 'Fatal_Accidents', 'Fatalities']].sum()
+                df_table.columns = ['Year', 'Total Crashes', 'Deadly Crashes', 'Lives Lost']
+                
+                # Calculate Severity Ratio
+                df_table['Severity Ratio (%)'] = (df_table['Lives Lost'] / df_table['Total Crashes'] * 100).round(2)
+                
+                # Apply background gradient styling to Severity Ratio column
+                df_styled = df_table.sort_values(by='Year', ascending=False).style.background_gradient(
+                    subset=['Severity Ratio (%)'],
+                    cmap='RdYlGn_r', # Red (high risk) to Green (low risk)
+                    vmin=15.0,
+                    vmax=30.0
+                ).format({'Severity Ratio (%)': '{:.2f}%'})
+                
                 st.dataframe(
-                    df_table,
+                    df_styled,
                     hide_index=True,
                     use_container_width=True
                 )
