@@ -379,6 +379,24 @@ def load_unified_data(selected_state="Tamil Nadu"):
     For all other states/UTs, loads the actual cleaned 2019-2023 state-wise statistics and
     distributes them realistically among districts.
     """
+    if selected_state == "All India":
+        df_states = load_state_safety_data()
+        coords_map = get_state_coordinates()
+        rows = []
+        for _, row in df_states.iterrows():
+            state_name = row['State']
+            lat, lon = coords_map.get(state_name, [20.0, 78.0])
+            rows.append({
+                'Year': int(row['Year']),
+                'District': state_name.upper(),
+                'Accidents': int(row['Accidents']),
+                'Fatalities': int(row['Fatalities']),
+                'Fatal_Accidents': int(row['Fatal_Accidents']),
+                'Latitude': lat,
+                'Longitude': lon
+            })
+        return pd.DataFrame(rows)
+
     if selected_state == "Tamil Nadu":
         # Tamil Nadu local logic
         df_long = load_data()

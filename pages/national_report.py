@@ -21,36 +21,179 @@ utils.apply_custom_css()
 st.markdown("""
 <style>
     .interactive-card {
-        background-color: #0b1528;
-        border: 1px solid rgba(255, 75, 75, 0.2);
+        background: linear-gradient(135deg, rgba(0, 210, 255, 0.08), rgba(15, 23, 42, 0.65)) !important;
+        border: 1px solid rgba(0, 210, 255, 0.2) !important;
         padding: 15px;
         border-radius: 8px;
-        box-shadow: 0 0 12px rgba(255, 75, 75, 0.15);
+        box-shadow: 0 0 12px rgba(0, 210, 255, 0.1);
         transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
     .interactive-card:hover {
         transform: translateY(-4px);
+        border-color: #00D2FF !important;
+        box-shadow: 0 0 20px rgba(0, 210, 255, 0.35);
+    }
+    
+    /* Refactored glowing KPI card layouts */
+    .kpi-card-red {
+        background: linear-gradient(135deg, rgba(255, 75, 75, 0.08), rgba(15, 23, 42, 0.65)) !important;
+        border: 1px solid rgba(255, 75, 75, 0.2) !important;
+        border-left: 5px solid #FF4B4B !important;
+        box-shadow: 0 0 10px rgba(255, 75, 75, 0.08) !important;
+        padding: 18px !important;
+        border-radius: 8px !important;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+    }
+    .kpi-card-red:hover {
+        transform: translateY(-4px) !important;
         border-color: #FF4B4B !important;
-        box-shadow: 0 0 20px rgba(255, 75, 75, 0.35);
+        box-shadow: 0 0 22px rgba(255, 75, 75, 0.35) !important;
+    }
+    
+    .kpi-card-rose {
+        background: linear-gradient(135deg, rgba(225, 29, 72, 0.08), rgba(15, 23, 42, 0.65)) !important;
+        border: 1px solid rgba(225, 29, 72, 0.2) !important;
+        border-left: 5px solid #E11D48 !important;
+        box-shadow: 0 0 10px rgba(225, 29, 72, 0.08) !important;
+        padding: 18px !important;
+        border-radius: 8px !important;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+    }
+    .kpi-card-rose:hover {
+        transform: translateY(-4px) !important;
+        border-color: #E11D48 !important;
+        box-shadow: 0 0 22px rgba(225, 29, 72, 0.35) !important;
+    }
+    
+    .kpi-card-cyan {
+        background: linear-gradient(135deg, rgba(0, 210, 255, 0.08), rgba(15, 23, 42, 0.65)) !important;
+        border: 1px solid rgba(0, 210, 255, 0.2) !important;
+        border-left: 5px solid #00D2FF !important;
+        box-shadow: 0 0 10px rgba(0, 210, 255, 0.08) !important;
+        padding: 18px !important;
+        border-radius: 8px !important;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+    }
+    .kpi-card-cyan:hover {
+        transform: translateY(-4px) !important;
+        border-color: #00D2FF !important;
+        box-shadow: 0 0 22px rgba(0, 210, 255, 0.35) !important;
+    }
+    
+    .kpi-card-pink {
+        background: linear-gradient(135deg, rgba(251, 113, 133, 0.08), rgba(15, 23, 42, 0.65)) !important;
+        border: 1px solid rgba(251, 113, 133, 0.2) !important;
+        border-left: 5px solid #FB7185 !important;
+        box-shadow: 0 0 10px rgba(251, 113, 133, 0.08) !important;
+        padding: 18px !important;
+        border-radius: 8px !important;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+    }
+    .kpi-card-pink:hover {
+        transform: translateY(-4px) !important;
+        border-color: #FB7185 !important;
+        box-shadow: 0 0 22px rgba(251, 113, 133, 0.35) !important;
     }
     
     .reform-card {
-        background-color: #0b1528;
-        border-left: 4px solid #E11D48;
-        border-top: 1px solid rgba(255, 75, 75, 0.15);
-        border-bottom: 1px solid rgba(255, 75, 75, 0.15);
-        border-right: 1px solid rgba(255, 75, 75, 0.15);
+        background: linear-gradient(135deg, rgba(225, 29, 72, 0.05), rgba(15, 23, 42, 0.6)) !important;
+        border: 1px solid rgba(225, 29, 72, 0.2) !important;
+        border-left: 5px solid #E11D48 !important;
         padding: 12px;
         border-radius: 6px;
         margin-bottom: 10px;
-        box-shadow: 0 0 8px rgba(255, 75, 75, 0.08);
+        box-shadow: 0 0 8px rgba(225, 29, 72, 0.08);
         transition: all 0.3s ease;
     }
     .reform-card:hover {
-        transform: translateX(6px);
-        background-color: #0d1e36;
-        border-left-color: #FF4B4B;
-        box-shadow: 0 0 16px rgba(255, 75, 75, 0.25);
+        transform: translateX(6px) !important;
+        background-color: #0d1e36 !important;
+        border-color: #FF4B4B !important;
+        box-shadow: 0 0 16px rgba(255, 75, 75, 0.25) !important;
+    }
+    
+    /* Scrollable recommendations list container */
+    .recommendations-box {
+        background-color: #0b1528 !important;
+        border: 1px solid rgba(255, 75, 75, 0.25) !important;
+        padding: 15px !important;
+        border-radius: 8px !important;
+        box-shadow: 0 0 12px rgba(255, 75, 75, 0.15) !important;
+        height: 310px !important;
+        overflow-y: auto !important;
+    }
+    .recommendations-box::-webkit-scrollbar {
+        width: 6px !important;
+    }
+    .recommendations-box::-webkit-scrollbar-track {
+        background: #060b13 !important;
+    }
+    .recommendations-box::-webkit-scrollbar-thumb {
+        background: rgba(255, 75, 75, 0.3) !important;
+        border-radius: 3px !important;
+    }
+    .recommendations-box::-webkit-scrollbar-thumb:hover {
+        background: #FF4B4B !important;
+    }
+    
+    /* Tactical Cyber Table styling overrides */
+    .cyber-table-container {
+        max-height: 420px;
+        overflow-y: auto;
+        border: 1px solid rgba(255, 75, 75, 0.25) !important;
+        border-radius: 8px !important;
+        background-color: #0b1528 !important;
+        box-shadow: 0 0 16px rgba(255, 75, 75, 0.15) !important;
+        margin-bottom: 25px !important;
+    }
+    
+    .cyber-table-container::-webkit-scrollbar {
+        width: 6px !important;
+    }
+    .cyber-table-container::-webkit-scrollbar-track {
+        background: #060b13 !important;
+    }
+    .cyber-table-container::-webkit-scrollbar-thumb {
+        background: rgba(255, 75, 75, 0.3) !important;
+        border-radius: 3px !important;
+    }
+    .cyber-table-container::-webkit-scrollbar-thumb:hover {
+        background: #FF4B4B !important;
+    }
+
+    .cyber-table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-family: 'Outfit', sans-serif !important;
+        font-size: 0.82rem !important;
+        color: #cbd5e1 !important;
+    }
+    
+    .cyber-table th {
+        position: sticky !important;
+        top: 0 !important;
+        background-color: #0d1e36 !important;
+        color: #FF4B4B !important;
+        font-weight: 800 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px !important;
+        padding: 12px 14px !important;
+        border-bottom: 2px solid rgba(255, 75, 75, 0.3) !important;
+        text-shadow: 0 0 6px rgba(255, 75, 75, 0.3) !important;
+        z-index: 10 !important;
+        text-align: left !important;
+    }
+    
+    .cyber-table td {
+        padding: 10px 14px !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04) !important;
+        transition: all 0.2s ease !important;
+        text-align: left !important;
+    }
+    
+    .cyber-table tr:hover {
+        background-color: rgba(255, 75, 75, 0.05) !important;
+        color: #f1f5f9 !important;
     }
     
     /* Global h3 heading typography overrides */
@@ -73,22 +216,22 @@ st.markdown("Detailed breakdown of road accidents, fatalities, and causal factor
 # Interactive KPI Card Grid
 st.markdown("""
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 25px; margin-top: 15px;">
-    <div class="interactive-card" style="border-left: 4px solid #FF4B4B;">
+    <div class="kpi-card-red">
         <span style="color: #64748B; font-size: 0.75rem; font-weight: 700; display: block; margin-bottom: 5px; letter-spacing: 0.5px;">TOTAL NATIONAL ACCIDENTS</span>
         <span style="color: #f1f5f9; font-size: 1.6rem; font-weight: 800; font-family: 'Outfit';">450,000+</span>
         <span style="color: #10B981; font-size: 0.75rem; font-weight: 600; display: block; margin-top: 5px;">↑ 4.3% YoY Increase</span>
     </div>
-    <div class="interactive-card" style="border-left: 4px solid #E11D48;">
+    <div class="kpi-card-rose">
         <span style="color: #64748B; font-size: 0.75rem; font-weight: 700; display: block; margin-bottom: 5px; letter-spacing: 0.5px;">TOTAL LIVES LOST</span>
         <span style="color: #FB7185; font-size: 1.6rem; font-weight: 800; font-family: 'Outfit';">160,000+</span>
         <span style="color: #EF4444; font-size: 0.75rem; font-weight: 600; display: block; margin-top: 5px;">Historical Peak</span>
     </div>
-    <div class="interactive-card" style="border-left: 4px solid #00D2FF;">
+    <div class="kpi-card-cyan">
         <span style="color: #64748B; font-size: 0.75rem; font-weight: 700; display: block; margin-bottom: 5px; letter-spacing: 0.5px;">DISTRACTED DRIVING SHARE</span>
         <span style="color: #00D2FF; font-size: 1.6rem; font-weight: 800; font-family: 'Outfit';">8.0%</span>
         <span style="color: #64748B; font-size: 0.75rem; font-weight: 600; display: block; margin-top: 5px;">Mobile Phone Usage</span>
     </div>
-    <div class="interactive-card" style="border-left: 4px solid #FB7185;">
+    <div class="kpi-card-pink">
         <span style="color: #64748B; font-size: 0.75rem; font-weight: 700; display: block; margin-bottom: 5px; letter-spacing: 0.5px;">PRIMARY ACCIDENT CAUSE</span>
         <span style="color: #FB7185; font-size: 1.6rem; font-weight: 800; font-family: 'Outfit';">70.0%</span>
         <span style="color: #E11D48; font-size: 0.75rem; font-weight: 600; display: block; margin-top: 5px;">Overspeeding Fatalities</span>
@@ -110,11 +253,32 @@ with nat_grid_r1_c1:
                 df_viol,
                 values='2024-Killed',
                 names='Category',
-                hole=0.4,
-                color_discrete_sequence=px.colors.sequential.Reds_r,
+                hole=0.55,
+                color_discrete_sequence=['#FF2D55', '#4b5563', '#FF9F43', '#00D2FF', '#10B981'],
                 template='plotly_dark'
             )
-            fig_viol.update_layout(margin=dict(l=10, r=10, t=10, b=10), height=250, paper_bgcolor='rgba(0,0,0,0)')
+            fig_viol.update_traces(
+                textposition='inside',
+                textinfo='percent',
+                insidetextfont=dict(color='#ffffff', size=13, family="Outfit, sans-serif"),
+                marker=dict(line=dict(color='#0b1528', width=2.5))
+            )
+            fig_viol.update_layout(
+                font=dict(color="#f1f5f9", family="Outfit, sans-serif"),
+                margin=dict(l=10, r=10, t=10, b=10),
+                height=250,
+                paper_bgcolor='rgba(0,0,0,0)',
+                plot_bgcolor='rgba(0,0,0,0)',
+                showlegend=True,
+                legend=dict(
+                    font=dict(size=10, color='#cbd5e1'),
+                    orientation="v",
+                    yanchor="middle",
+                    y=0.5,
+                    xanchor="left",
+                    x=1.05
+                )
+            )
             st.plotly_chart(fig_viol, use_container_width=True, config={'displayModeBar': False})
         else:
             st.info("Violation data not found.")
@@ -133,14 +297,16 @@ with nat_grid_r1_c2:
                 y='Road-user category',
                 orientation='h',
                 color='Persons killed 2024',
-                color_continuous_scale='Reds',
+                color_continuous_scale=['#881337', '#FF4B4B'],
                 template='plotly_dark'
             )
+            fig_road.update_traces(marker=dict(line=dict(color='#0b1528', width=1)))
             fig_road.update_layout(
+                font=dict(color="#f1f5f9", family="Outfit, sans-serif"),
                 margin=dict(l=20, r=20, t=10, b=10),
                 height=250,
-                xaxis=dict(showgrid=False),
-                yaxis=dict(showgrid=False),
+                xaxis=dict(showgrid=False, title=None),
+                yaxis=dict(showgrid=False, title=None),
                 coloraxis_showscale=False,
                 paper_bgcolor='rgba(0,0,0,0)',
                 plot_bgcolor='rgba(0,0,0,0)'
@@ -148,12 +314,12 @@ with nat_grid_r1_c2:
             st.plotly_chart(fig_road, use_container_width=True, config={'displayModeBar': False})
     except Exception as e:
         st.write(f"Chart unavailable: {e}")
-
+ 
 st.markdown("---")
-
+ 
 # Row 2: Hotspots & Safety Reforms
 nat_grid_r2_c1, nat_grid_r2_c2 = st.columns(2)
-
+ 
 with nat_grid_r2_c1:
     st.markdown("### 📍 TOP 10 ROAD ACCIDENT HOTSPOTS (2020 - 2025)")
     try:
@@ -166,15 +332,17 @@ with nat_grid_r2_c1:
                 y='State',
                 orientation='h',
                 color='Annual Deaths',
-                color_continuous_scale='Reds',
+                color_continuous_scale=['#881337', '#FF4B4B'],
                 hover_data=['High-Risk Zones'],
                 template='plotly_dark'
             )
+            fig_hot.update_traces(marker=dict(line=dict(color='#0b1528', width=1)))
             fig_hot.update_layout(
+                font=dict(color="#f1f5f9", family="Outfit, sans-serif"),
                 margin=dict(l=20, r=20, t=10, b=10),
                 height=300,
-                xaxis=dict(showgrid=False),
-                yaxis=dict(showgrid=False),
+                xaxis=dict(showgrid=False, title=None),
+                yaxis=dict(showgrid=False, title=None),
                 coloraxis_showscale=False,
                 paper_bgcolor='rgba(0,0,0,0)',
                 plot_bgcolor='rgba(0,0,0,0)'
@@ -182,11 +350,11 @@ with nat_grid_r2_c1:
             st.plotly_chart(fig_hot, use_container_width=True, config={'displayModeBar': False})
     except Exception as e:
         st.write(f"Hotspots chart unavailable: {e}")
-
+ 
 with nat_grid_r2_c2:
     st.markdown("### ◈ NEW SYSTEMATIC SAFETY RECOMMENDATIONS (OFFICIAL)")
     st.markdown("""
-    <div style="background-color: #0b1528; border: 1px solid rgba(255, 75, 75, 0.2); padding: 15px; border-radius: 8px; box-shadow: 0 0 12px rgba(255, 75, 75, 0.15); height: 300px; overflow-y: auto;">
+    <div class="recommendations-box">
         <div class="reform-card">
             <span style="color: #FB7185; font-size: 0.9rem; font-weight: 700; display: block;">1. BHARAT NCAP CRASH RATINGS</span>
             <span style="color: #cbd5e1; font-size: 0.8rem; line-height: 1.35;">Mandatory local safety crash test ratings empower consumers and pressure automakers to build safer vehicles.</span>
@@ -273,6 +441,7 @@ try:
             
             # Layout configuration
             fig_proj.update_layout(
+                font=dict(color="#f1f5f9", family="Outfit, sans-serif"),
                 margin=dict(l=40, r=40, t=40, b=40),
                 height=350,
                 xaxis=dict(
@@ -331,25 +500,30 @@ try:
         with proj_col2:
             st.markdown("### ◳ AI SEVERITY PREDICTIONS")
             try:
-                df_pred_table = df_pred.copy()
-                df_pred_table['Severity'] = df_pred_table['Severity'].map(lambda x: f"{x:.1f}%")
-                df_pred_table.columns = ['Year', 'Severity Ratio', 'Type']
-                
-                df_styled_pred = df_pred_table[['Year', 'Severity Ratio']].sort_values(by='Year', ascending=True).style.set_properties(**{'color': '#F1F5F9'})
-                st.dataframe(df_styled_pred, hide_index=True, use_container_width=True, height=310)
+                # Generate custom scrollable cyber table for predictions
+                table_html = '<div class="cyber-table-container" style="max-height: 310px;"><table class="cyber-table"><thead><tr>'
+                table_html += '<th>Year</th><th>Severity Ratio</th>'
+                table_html += '</tr></thead><tbody>'
+                for idx, row in df_pred.sort_values(by='Year').iterrows():
+                    table_html += '<tr>'
+                    table_html += f'<td><strong style="color: #00D2FF; font-family: \'Outfit\';">Year {int(row["Year"])}</strong></td>'
+                    table_html += f'<td style="color: #FF4B4B; font-weight: bold;">{row["Severity"]:.1f}%</td>'
+                    table_html += '</tr>'
+                table_html += '</tbody></table></div>'
+                st.markdown(table_html, unsafe_allow_html=True)
             except Exception as table_err:
                 st.write(f"Table unavailable: {table_err}")
 except Exception as e:
     st.write(f"Projections panel unavailable: {e}")
-
+ 
 st.markdown("---")
-
+ 
 # Survival Lessons & Systemic Reforms
 nat_col1, nat_col2 = st.columns(2)
 with nat_col1:
     st.markdown("### 🛡️ SURVIVAL INSTRUCTIONS FOR CITIZENS")
     st.markdown("""
-    <div class="interactive-card" style="border-top: 4px solid #00D2FF; min-height: 240px; height: auto;">
+    <div class="kpi-card-cyan" style="min-height: 240px; height: auto;">
         <ul style="color: #e2e8f0; font-size: 0.85rem; line-height: 1.5; margin: 0; padding-left: 20px;">
             <li><strong>Enforce Rest Stops:</strong> Avoid driving for more than 3-4 consecutive hours without a 15-minute fatigue break.</li>
             <li><strong>Minimize Night Transit:</strong> Restrict night travel on unlit national highway stretches.</li>
@@ -363,7 +537,7 @@ with nat_col1:
 with nat_col2:
     st.markdown("### 📢 SYSTEMIC PUBLIC POLICIES FOR REFORMS")
     st.markdown("""
-    <div class="interactive-card" style="border-top: 4px solid #E11D48; min-height: 240px; height: auto;">
+    <div class="kpi-card-rose" style="min-height: 240px; height: auto;">
         <ul style="color: #e2e8f0; font-size: 0.85rem; line-height: 1.5; margin: 0; padding-left: 20px;">
             <li><strong>Blackspot Rectification:</strong> Complete third-party engineering redesign of high-risk accident points.</li>
             <li><strong>Speed Enforcement:</strong> Install automatic speed radar networks and high-definition CCTV on highways.</li>

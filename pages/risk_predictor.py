@@ -31,52 +31,63 @@ st.markdown("""
         overflow: visible !important;
     }
     
-    /* Target native streamlit container borders */
-    div[data-testid="stVerticalBlockBorderWrapper"] {
+    /* Target native streamlit container borders robustly */
+    div[data-testid="column"] div[data-testid="stVerticalBlockBorderWrapper"],
+    div[data-testid="column"] > div > div[style*="border"],
+    div[data-testid="column"] div[class*="stVerticalBlockBorderWrapper"] {
         background-color: #0b1528 !important;
-        border: 1px solid rgba(255, 75, 75, 0.2) !important;
         border-radius: 8px !important;
         padding: 20px !important;
-        box-shadow: 0 0 18px rgba(255, 75, 75, 0.2) !important;
         transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
     }
     
-    div[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    /* Column-specific style overrides */
+    /* Column 1: Geographics & Weather (Red accent) */
+    div[data-testid="column"]:nth-of-type(1) div[data-testid="stVerticalBlockBorderWrapper"],
+    div[data-testid="column"]:nth-of-type(1) > div > div[style*="border"],
+    div[data-testid="column"]:nth-of-type(1) div[class*="stVerticalBlockBorderWrapper"] {
+        border: 1px solid rgba(255, 75, 75, 0.3) !important;
+        border-top: 4px solid #FF4B4B !important;
+        box-shadow: 0 0 15px rgba(255, 75, 75, 0.25) !important;
+    }
+    div[data-testid="column"]:nth-of-type(1) div[data-testid="stVerticalBlockBorderWrapper"]:hover,
+    div[data-testid="column"]:nth-of-type(1) > div > div[style*="border"]:hover,
+    div[data-testid="column"]:nth-of-type(1) div[class*="stVerticalBlockBorderWrapper"]:hover {
         transform: translateY(-4px) !important;
         border-color: #FF4B4B !important;
-        box-shadow: 0 0 28px rgba(255, 75, 75, 0.4) !important;
+        box-shadow: 0 0 28px rgba(255, 75, 75, 0.45) !important;
     }
     
-    /* Column-specific style overrides */
-    div[data-testid="column"]:nth-of-type(1) div[data-testid="stVerticalBlockBorderWrapper"] {
-        border-top: 4px solid #FF4B4B !important;
-        border-left: 1px solid rgba(255, 75, 75, 0.2) !important;
-        border-right: 1px solid rgba(255, 75, 75, 0.2) !important;
-        border-bottom: 1px solid rgba(255, 75, 75, 0.2) !important;
-    }
-    
-    div[data-testid="column"]:nth-of-type(2) div[data-testid="stVerticalBlockBorderWrapper"] {
+    /* Column 2: Road Characteristics (Cyan accent) */
+    div[data-testid="column"]:nth-of-type(2) div[data-testid="stVerticalBlockBorderWrapper"],
+    div[data-testid="column"]:nth-of-type(2) > div > div[style*="border"],
+    div[data-testid="column"]:nth-of-type(2) div[class*="stVerticalBlockBorderWrapper"] {
+        border: 1px solid rgba(0, 210, 255, 0.3) !important;
         border-top: 4px solid #00D2FF !important;
-        border-left: 1px solid rgba(0, 210, 255, 0.2) !important;
-        border-right: 1px solid rgba(0, 210, 255, 0.2) !important;
-        border-bottom: 1px solid rgba(0, 210, 255, 0.2) !important;
-        box-shadow: 0 0 18px rgba(0, 210, 255, 0.2) !important;
+        box-shadow: 0 0 15px rgba(0, 210, 255, 0.25) !important;
     }
-    div[data-testid="column"]:nth-of-type(2) div[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    div[data-testid="column"]:nth-of-type(2) div[data-testid="stVerticalBlockBorderWrapper"]:hover,
+    div[data-testid="column"]:nth-of-type(2) > div > div[style*="border"]:hover,
+    div[data-testid="column"]:nth-of-type(2) div[class*="stVerticalBlockBorderWrapper"]:hover {
+        transform: translateY(-4px) !important;
         border-color: #00D2FF !important;
-        box-shadow: 0 0 28px rgba(0, 210, 255, 0.4) !important;
+        box-shadow: 0 0 28px rgba(0, 210, 255, 0.45) !important;
     }
     
-    div[data-testid="column"]:nth-of-type(3) div[data-testid="stVerticalBlockBorderWrapper"] {
+    /* Column 3: Driver & Speed (Rose accent) */
+    div[data-testid="column"]:nth-of-type(3) div[data-testid="stVerticalBlockBorderWrapper"],
+    div[data-testid="column"]:nth-of-type(3) > div > div[style*="border"],
+    div[data-testid="column"]:nth-of-type(3) div[class*="stVerticalBlockBorderWrapper"] {
+        border: 1px solid rgba(225, 29, 72, 0.3) !important;
         border-top: 4px solid #E11D48 !important;
-        border-left: 1px solid rgba(225, 29, 72, 0.2) !important;
-        border-right: 1px solid rgba(225, 29, 72, 0.2) !important;
-        border-bottom: 1px solid rgba(225, 29, 72, 0.2) !important;
-        box-shadow: 0 0 18px rgba(225, 29, 72, 0.2) !important;
+        box-shadow: 0 0 15px rgba(225, 29, 72, 0.25) !important;
     }
-    div[data-testid="column"]:nth-of-type(3) div[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    div[data-testid="column"]:nth-of-type(3) div[data-testid="stVerticalBlockBorderWrapper"]:hover,
+    div[data-testid="column"]:nth-of-type(3) > div > div[style*="border"]:hover,
+    div[data-testid="column"]:nth-of-type(3) div[class*="stVerticalBlockBorderWrapper"]:hover {
+        transform: translateY(-4px) !important;
         border-color: #E11D48 !important;
-        box-shadow: 0 0 28px rgba(225, 29, 72, 0.4) !important;
+        box-shadow: 0 0 28px rgba(225, 29, 72, 0.45) !important;
     }
     
     .console-box {
