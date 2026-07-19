@@ -1,8 +1,3 @@
-Vehicle Category,Collisions
-Two-wheelers,22496
-Cars/Jeeps/Taxis/Tempos,18658
-Trucks,9192
-Government buses,3765
-Private buses,3564
-Three-wheelers,2983
-Others,5580
+version https://git-lfs.github.com/spec/v1
+oid sha256:091b303d3cd791f62ecf9a1b7ca9205748a140fa7b2d670d3bbb6232eb6460f7
+size 162
