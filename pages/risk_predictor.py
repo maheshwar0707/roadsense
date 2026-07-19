@@ -112,12 +112,77 @@ st.markdown("""
         box-shadow: 0 0 28px rgba(255, 75, 75, 0.65) !important;
         color: #0A192F !important;
     }
+    
+    /* Animation Keyframes */
+    @keyframes rotate-ring {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+    @keyframes pulse {
+        0%, 100% { opacity: 0.6; }
+        50% { opacity: 1; }
+    }
+    @keyframes grow-width {
+        from { width: 0%; }
+    }
+    
+    /* Rotating double-ring cyber spinner loader */
+    .cyber-ring {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        border: 4px double transparent;
+        border-top-color: #FF4B4B;
+        border-bottom-color: #00D2FF;
+        animation: rotate-ring 2.5s linear infinite;
+        box-shadow: 0 0 18px rgba(255, 75, 75, 0.45), inset 0 0 18px rgba(0, 210, 255, 0.45);
+        position: relative;
+        margin: 0 auto;
+    }
+    .cyber-ring::before {
+        content: '';
+        position: absolute;
+        top: 8px; left: 8px; right: 8px; bottom: 8px;
+        border-radius: 50%;
+        border: 2px dashed #FB7185;
+        animation: rotate-ring 4.5s linear infinite reverse;
+        opacity: 0.75;
+    }
+    
+    /* SVG Speedometer Gauge style */
+    .hud-gauge-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 10px;
+    }
+    .hud-gauge {
+        width: 100%;
+        max-width: 250px;
+        filter: drop-shadow(0px 0px 8px rgba(0, 0, 0, 0.4));
+    }
+    @keyframes sweep-gauge {
+        from { stroke-dashoffset: 220; }
+    }
+    
+    /* Staggered text fade-in slide */
+    @keyframes fade-in-slide {
+        from { opacity: 0; transform: translateX(-15px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+    
+    .stagger-item-1 { animation: fade-in-slide 0.5s cubic-bezier(0.25, 0.8, 0.25, 1) 0.1s forwards; opacity: 0; }
+    .stagger-item-2 { animation: fade-in-slide 0.5s cubic-bezier(0.25, 0.8, 0.25, 1) 0.2s forwards; opacity: 0; }
+    .stagger-item-3 { animation: fade-in-slide 0.5s cubic-bezier(0.25, 0.8, 0.25, 1) 0.3s forwards; opacity: 0; }
+    .stagger-item-4 { animation: fade-in-slide 0.5s cubic-bezier(0.25, 0.8, 0.25, 1) 0.4s forwards; opacity: 0; }
 </style>
 """, unsafe_allow_html=True)
 
 # Header strip (Redesigned with glassmorphic glow gradient)
 st.markdown(f"""
-<div style="background: linear-gradient(135deg, #1e1b4b, #311018); border: 1px solid rgba(255, 75, 75, 0.25); box-shadow: 0 0 20px rgba(255, 75, 75, 0.25); padding: 20px; border-radius: 8px; text-align: center; margin-bottom: 25px;">
+<div style="background: linear-gradient(135deg, #1e1b4b, #311018); border: 1px solid rgba(255, 75, 75, 0.25); box-shadow: 0 0 20px rgba(255, 75, 75, 0.25); padding: 20px; border-radius: 8px; text-align: center; margin-top: 15px; margin-bottom: 25px;">
     <h1 style="color: #FF4B4B; margin: 0; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 2.3rem; letter-spacing: 2px; text-shadow: 0 0 10px rgba(255, 75, 75, 0.6);">🔮 ROADSENSE AI RISK PREDICTOR</h1>
     <p style="color: #e2e8f0; margin: 5px 0 0 0; font-size: 1.0rem; font-weight: 600; letter-spacing: 1px;">ACCIDENT-LEVEL MULTI-PARAMETER PROBABILITY SIMULATION MODEL</p>
 </div>
@@ -237,11 +302,22 @@ if run_sim:
         "✅ SIMULATION COMPLETE. Evaluation results populated."
     ]
     
-    log_html = "<div class='console-box'>"
     for idx, log in enumerate(console_logs):
         progress_bar.progress(int((idx + 1) * (100 / len(console_logs))))
-        log_html += f"<div>&gt; {log}</div>"
-        log_placeholder.markdown(log_html + "</div>", unsafe_allow_html=True)
+        logs_joined = "".join([f"<div style='margin-bottom: 2px;'>&gt; {console_logs[i]}</div>" for i in range(idx + 1)])
+        # Double outer glowing wrapper with spinner rings and scrolling log history
+        hud_html = f"""
+        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 25px; background: rgba(11, 21, 40, 0.7); border: 1px solid rgba(255, 75, 75, 0.25); border-radius: 8px; box-shadow: 0 0 25px rgba(255, 75, 75, 0.25); margin-bottom: 25px;">
+            <div class="cyber-ring"></div>
+            <div style="color: #FF4B4B; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.15rem; letter-spacing: 2px; text-transform: uppercase; margin-top: 18px; text-shadow: 0 0 10px rgba(255, 75, 75, 0.6); animation: pulse 1.5s infinite; text-align: center;">
+                SIMULATING ACCIDENT RISK PROFILE...
+            </div>
+            <div style="width: 100%; max-width: 480px; background-color: #050b14; border: 1px solid rgba(16, 185, 129, 0.2); padding: 12px; border-radius: 6px; font-family: 'Courier New', Courier, monospace; font-size: 0.8rem; color: #10B981; height: 100px; overflow-y: auto; margin-top: 15px; box-shadow: inset 0 0 10px rgba(0,0,0,0.5); text-align: left;">
+                {logs_joined}
+            </div>
+        </div>
+        """
+        log_placeholder.markdown(hud_html, unsafe_allow_html=True)
         time.sleep(0.35)
         
     time.sleep(0.2)
@@ -388,33 +464,25 @@ if st.session_state.sim_simulated:
         """, unsafe_allow_html=True)
 
         with st.container(border=True):
-            st.markdown("<div class='glowing-gauge-card'></div>", unsafe_allow_html=True)
-            # Premium Speedometer Gauge Chart (Max 100)
-            fig_gauge = go.Figure(go.Indicator(
-                mode="gauge+number",
-                value=score,
-                domain={'x': [0, 1], 'y': [0, 1]},
-                number={'suffix': "%", 'font': {'size': 38, 'color': '#f1f5f9', 'family': 'Outfit, sans-serif', 'weight': 'bold'}},
-                gauge={
-                    'axis': {'range': [0, 100], 'tickwidth': 1, 'tickcolor': "#64748B"},
-                    'bar': {'color': bar_color},
-                    'bgcolor': "rgba(0,0,0,0)",
-                    'borderwidth': 2,
-                    'bordercolor': "#64748B",
-                    'steps': [
-                        {'range': [0, 35], 'color': 'rgba(0, 210, 255, 0.08)'},
-                        {'range': [35, 70], 'color': 'rgba(245, 158, 11, 0.08)'},
-                        {'range': [70, 100], 'color': 'rgba(239, 68, 68, 0.15)'}
-                    ]
-                }
-            ))
-            fig_gauge.update_layout(
-                paper_bgcolor='rgba(0,0,0,0)',
-                plot_bgcolor='rgba(0,0,0,0)',
-                margin=dict(l=10, r=10, t=10, b=10),
-                height=180
-            )
-            st.plotly_chart(fig_gauge, use_container_width=True, config={'displayModeBar': False})
+            st.markdown(f"""
+            <div class='glowing-gauge-card'></div>
+            <div class="hud-gauge-container">
+                <svg class="hud-gauge" viewBox="0 0 200 120">
+                    <!-- Background track -->
+                    <path d="M 30 100 A 70 70 0 0 1 170 100" fill="none" stroke="#101928" stroke-width="12" stroke-linecap="round" />
+                    <!-- Active track with neon drop shadow -->
+                    <path d="M 30 100 A 70 70 0 0 1 170 100" fill="none" stroke="{top_border}" stroke-width="12" stroke-linecap="round"
+                          stroke-dasharray="220" stroke-dashoffset="{220 - (220 * score / 100)}"
+                          style="animation: sweep-gauge 1.5s cubic-bezier(0.25, 0.8, 0.25, 1) forwards; filter: drop-shadow(0 0 6px {top_border});" />
+                </svg>
+                <div class="hud-score-text" style="color: #f1f5f9; font-size: 2.2rem; font-weight: 800; font-family: 'Outfit', sans-serif; margin-top: -30px; text-shadow: 0 0 10px {top_border}80; text-align: center;">
+                    {score:.1f}%
+                </div>
+                <div style="font-family: 'Outfit', sans-serif; font-size: 0.85rem; color: {top_border}; font-weight: 800; text-transform: uppercase; margin-top: 5px; letter-spacing: 1px; text-shadow: 0 0 4px {top_border}40; text-align: center;">
+                    {risk_level}
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
             
     with res_col2:
         st.markdown("""
@@ -440,7 +508,7 @@ if st.session_state.sim_simulated:
                 name = f['name']
                 impact = f['impact']
                 color = bar_colors[idx] if idx < len(bar_colors) else '#cbd5e1'
-                factors_html += f"<div style='margin-bottom: 12px;'><div style='display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px;'><span style='color: #cbd5e1; font-size: 0.82rem; font-weight: 600;'>✓ {name}</span><span style='color: {color}; font-size: 0.82rem; font-weight: 700; font-family: \"Outfit\";'>{impact:.1f}%</span></div><div style='background-color: #1e293b; height: 6px; border-radius: 3px; overflow: hidden;'><div style='background-color: {color}; width: {min(impact, 100.0):.1f}%; height: 100%; border-radius: 3px; box-shadow: 0 0 6px {color}80;'></div></div></div>"
+                factors_html += f"<div class='stagger-item-{idx + 1}' style='margin-bottom: 12px;'><div style='display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px;'><span style='color: #cbd5e1; font-size: 0.82rem; font-weight: 600;'>✓ {name}</span><span style='color: {color}; font-size: 0.82rem; font-weight: 700; font-family: \"Outfit\";'>{impact:.1f}%</span></div><div style='background-color: #1e293b; height: 6px; border-radius: 3px; overflow: hidden;'><div style='background-color: {color}; width: {min(impact, 100.0):.1f}%; height: 100%; border-radius: 3px; box-shadow: 0 0 6px {color}80; animation: grow-width 1.2s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;'></div></div></div>"
 
             st.markdown(f"""
             <h5 style="color: #FB7185; margin: 0 0 12px 0; font-size: 0.95rem; font-weight: 700; font-family: 'Outfit', sans-serif; text-shadow: 0 0 4px rgba(251,113,133,0.3);">🧠 EXPLAINABLE AI (XAI) DIAGNOSTICS</h5>

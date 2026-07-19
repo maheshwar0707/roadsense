@@ -52,6 +52,17 @@ st.markdown("""
         border-left-color: #FF4B4B;
         box-shadow: 0 0 16px rgba(255, 75, 75, 0.25);
     }
+    
+    /* Global h3 heading typography overrides */
+    h3 {
+        color: #f1f5f9 !important;
+        font-family: 'Outfit', sans-serif !important;
+        font-weight: 800 !important;
+        letter-spacing: 1.2px !important;
+        text-shadow: 0 0 4px rgba(241, 245, 249, 0.25) !important;
+        margin-top: 22px !important;
+        margin-bottom: 16px !important;
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -367,7 +378,7 @@ with nat_col2:
 st.markdown("<div style='margin-bottom: 25px;'></div>", unsafe_allow_html=True)
 
 try:
-    st.markdown(f"""<div style="background-color: #0b1528; border: 1px solid #FF4B4B; padding: 18px; border-radius: 8px; margin-top: 15px; box-shadow: 0 0 12px rgba(255, 75, 75, 0.15);">
+    st.markdown(f"""<div class="interactive-card" style="border: 1px solid rgba(255, 75, 75, 0.45); padding: 18px; border-radius: 8px; margin-top: 15px; box-shadow: 0 0 25px rgba(255, 75, 75, 0.35) !important;">
 <h4 style="color: #FF4B4B; margin-top: 0px; margin-bottom: 15px; font-weight: 700; font-family: 'Outfit', sans-serif;">📊 DYNAMIC EXECUTIVE INSIGHTS</h4>
 <div style="margin-bottom: 14px; border-bottom: 1px solid #1e293b; padding-bottom: 10px;">
 <h5 style="color: #FB7185; margin: 0 0 6px 0; font-size: 0.95rem; font-weight: 600;">◈ CRITICAL ACCIDENT RISE & HISTORICAL TRENDS</h5>

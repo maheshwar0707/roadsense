@@ -88,12 +88,68 @@ st.markdown("""
         border-color: #FB7185 !important;
         box-shadow: 0 0 22px rgba(251, 113, 133, 0.35) !important;
     }
+    
+    .glowing-insight-rose {
+        background-color: #0b1528 !important;
+        border: 1px solid rgba(225, 29, 72, 0.25) !important;
+        border-left: 4px solid #E11D48 !important;
+        padding: 12px !important;
+        border-radius: 6px !important;
+        margin-top: 15px !important;
+        box-shadow: 0 0 15px rgba(225, 29, 72, 0.22) !important;
+        transition: all 0.3s ease !important;
+    }
+    .glowing-insight-rose:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: 0 0 25px rgba(225, 29, 72, 0.45) !important;
+    }
+    
+    .glowing-insight-cyan {
+        background-color: #0b1528 !important;
+        border: 1px solid rgba(0, 210, 255, 0.25) !important;
+        border-left: 4px solid #00D2FF !important;
+        padding: 12px !important;
+        border-radius: 6px !important;
+        margin-top: 15px !important;
+        box-shadow: 0 0 15px rgba(0, 210, 255, 0.22) !important;
+        transition: all 0.3s ease !important;
+    }
+    .glowing-insight-cyan:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: 0 0 25px rgba(0, 210, 255, 0.45) !important;
+    }
+    
+    .glowing-insight-purple {
+        background-color: #0b1528 !important;
+        border: 1px solid rgba(168, 85, 247, 0.25) !important;
+        border-left: 4px solid #A855F7 !important;
+        padding: 12px !important;
+        border-radius: 6px !important;
+        margin-top: 15px !important;
+        box-shadow: 0 0 15px rgba(168, 85, 247, 0.22) !important;
+        transition: all 0.3s ease !important;
+    }
+    .glowing-insight-purple:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: 0 0 25px rgba(168, 85, 247, 0.45) !important;
+    }
+    
+    /* Style all native widget labels on the dashboard with premium glowing Cyan Outfit typography */
+    div[data-testid="stWidgetLabel"] p {
+        font-family: 'Outfit', sans-serif !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 1px !important;
+        color: #00D2FF !important;
+        text-shadow: 0 0 5px rgba(0, 210, 255, 0.3) !important;
+        font-size: 0.85rem !important;
+    }
 </style>
 """, unsafe_allow_html=True)
 
 # --- Dynamic Page Heading Banner (Glassmorphism + text glow shadows) ---
 st.markdown(f"""
-<div style="background: linear-gradient(135deg, #1e1b4b, #311018); border: 1px solid rgba(255, 75, 75, 0.25); box-shadow: 0 0 20px rgba(255, 75, 75, 0.2); padding: 20px; border-radius: 8px; text-align: center; margin-bottom: 25px;">
+<div style="background: linear-gradient(135deg, #1e1b4b, #311018); border: 1px solid rgba(255, 75, 75, 0.45); box-shadow: 0 0 30px rgba(255, 75, 75, 0.4), inset 0 0 15px rgba(255, 75, 75, 0.15); padding: 20px; border-radius: 8px; text-align: center; margin-top: 15px; margin-bottom: 25px;">
     <h1 style="color: #FF4B4B; margin: 0; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 2.3rem; letter-spacing: 2px; text-shadow: 0 0 8px rgba(255, 75, 75, 0.5);">{selected_state.upper()} ROADSENSE</h1>
     <p style="color: #e2e8f0; margin: 5px 0 0 0; font-size: 1.1rem; font-weight: 600; letter-spacing: 1px;">TRAFFIC DIAGNOSTIC COMMAND CENTER</p>
 </div>
@@ -526,7 +582,7 @@ if selected_state == "Tamil Nadu":
                 
                 # Column 1 Mini Insight
                 st.markdown("""
-                <div style="background-color: rgba(225, 29, 72, 0.04); border-left: 3px solid #E11D48; padding: 10px; border-radius: 4px; margin-top: 10px; box-shadow: 0 0 10px rgba(225, 29, 72, 0.05);">
+                <div class="glowing-insight-rose">
                     <span style="color: #FB7185; font-size: 0.78rem; font-weight: 700; display: block; text-transform: uppercase; letter-spacing: 0.5px;">🛣️ CORRIDOR RISK INSIGHT</span>
                     <p style="color: #cbd5e1; font-size: 0.78rem; margin: 3px 0 0 0; line-height: 1.35;">National and State Highways combined represent over <strong>62.9% of all collisions</strong>, making them critical safety targets.</p>
                 </div>
@@ -562,7 +618,7 @@ if selected_state == "Tamil Nadu":
                 
                 # Column 2 Mini Insight
                 st.markdown("""
-                <div style="background-color: rgba(0, 210, 255, 0.04); border-left: 3px solid #00D2FF; padding: 10px; border-radius: 4px; margin-top: 10px; box-shadow: 0 0 10px rgba(0, 210, 255, 0.05);">
+                <div class="glowing-insight-cyan">
                     <span style="color: #00D2FF; font-size: 0.78rem; font-weight: 700; display: block; text-transform: uppercase; letter-spacing: 0.5px;">🏍️ EXPOSURE RISK INSIGHT</span>
                     <p style="color: #cbd5e1; font-size: 0.78rem; margin: 3px 0 0 0; line-height: 1.35;">Two-wheelers account for <strong>22,496 collisions</strong>, highlighting high exposure and the critical need for helmets.</p>
                 </div>
@@ -598,7 +654,7 @@ if selected_state == "Tamil Nadu":
                 
                 # Column 3 Mini Insight
                 st.markdown("""
-                <div style="background-color: rgba(251, 113, 133, 0.04); border-left: 3px solid #FB7185; padding: 10px; border-radius: 4px; margin-top: 10px; box-shadow: 0 0 10px rgba(251, 113, 133, 0.05);">
+                <div class="glowing-insight-purple">
                     <span style="color: #FB7185; font-size: 0.78rem; font-weight: 700; display: block; text-transform: uppercase; letter-spacing: 0.5px;">👤 BEHAVIORAL RISK INSIGHT</span>
                     <p style="color: #cbd5e1; font-size: 0.78rem; margin: 3px 0 0 0; line-height: 1.35;">Driver behavior (overspeeding/distractions) stands out as the primary causal factor in <strong>93.6% of accidents</strong>.</p>
                 </div>
