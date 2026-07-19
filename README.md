@@ -17,26 +17,32 @@ RoadSense AI is a next-generation predictive traffic intelligence system that tr
 
 ```text
 RoadSense-AI/
-├── dashboard/               # Streamlit application
-│   └── app.py               # Main UI and visualization scripts
-├── data/                    # Datasets (git-ignored)
-│   ├── Accidents.csv        # Accidents dataset
-│   ├── Vehicles.csv         # Vehicles dataset
-│   └── Casualties.csv       # Casualties dataset
-├── models/                  # Saved serializations
-│   └── risk_model.pkl       # Best ML classifier serialization
-├── notebooks/               # Jupyter notebooks for exploration
-│   ├── 01_data_analysis.ipynb
-│   └── final-1.ipynb        # Sanitized training notebook
-├── src/                     # Source package
+├── .streamlit/              # Streamlit configuration parameters (config.toml)
+├── data/                    # Unified dataset registry
+│   ├── Accidents.csv        # Primary accidents dataset
+│   ├── Vehicles.csv         # Primary vehicles dataset
+│   ├── Casualties.csv       # Primary casualties dataset
+│   └── *.csv                # Mapped MoRTH India datasets (Violation, Road User, Hotspots, Stats)
+├── models/                  # Saved model serializations
+│   ├── risk_model.pkl       # General accident risk model (SHAP explainer)
+│   └── risk_model_individual.pkl # Indian simulator prediction model (Random Forest)
+├── pages/                   # Streamlit sub-pages (Command modules)
+│   ├── dashboard.py         # Regional road safety audit (DBSCAN + PyDeck Hexagon map)
+│   ├── dashboard_summary.py # Main command center dashboard summary
+│   ├── national_report.py   # National road safety intelligence (MoRTH cyber charts)
+│   └── risk_predictor.py    # Risk predictor simulator (Multi-parameter simulation)
+├── src/                     # Python source packages (data preprocessing & ML core)
 │   ├── __init__.py
-│   ├── preprocessing.py     # Data pipeline and feature engineering
-│   ├── hotspot_detection.py # DBSCAN clustering and risk mapping
-│   ├── train.py             # ML model selection and training
-│   └── explainability.py    # SHAP and local deviation explanations
-├── test_pipeline.py         # Entry-point pipeline validator
-├── requirements.txt         # Project requirements
-└── README.md                # Project documentation
+│   ├── preprocessing.py     # Data pipeline ingestion and merging
+│   ├── hotspot_detection.py # DBSCAN density spatial clustering
+│   ├── train.py             # Classifier model training and evaluation
+│   └── explainability.py    # Local shapley risk factor deviation
+├── tests/                   # Automated validation suite
+│   └── test_pipeline.py     # Pipeline preprocess integrity validator
+├── app.py                   # Main Streamlit entrance block
+├── utils.py                 # Common helper utilities (CSS overlays, styling parameters, cached loaders)
+├── requirements.txt         # Python package dependencies
+└── README.md                # System architectural documentation
 ```
 
 ---
@@ -52,7 +58,7 @@ pip install -r requirements.txt
 ### 2. Preprocess and Verify Data
 To run the automated validation pipeline and check CSV formatting:
 ```bash
-python test_pipeline.py
+python tests/test_pipeline.py
 ```
 
 ### 3. Compare Models & Train
@@ -64,7 +70,7 @@ python src/train.py
 ### 4. Deploy the Dashboard
 Launch the cinematic Streamlit application:
 ```bash
-streamlit run dashboard/app.py
+streamlit run app.py
 ```
 
 ---

@@ -201,6 +201,7 @@ st.markdown("""
     }
 
     /* Style the Streamlit Tab buttons into glowing cyber boxes */
+    div[data-testid="stTabs"] [role="tablist"],
     div[data-baseweb="tab-list"] {
         gap: 12px !important;
         background-color: transparent !important;
@@ -208,6 +209,9 @@ st.markdown("""
         padding: 5px 0 !important;
     }
     
+    div[data-testid="stTabs"] button,
+    div[data-testid="stTabs"] [role="tab"],
+    button[data-testid="stTab"],
     div[data-baseweb="tab-list"] button {
         background-color: #0b1528 !important;
         border: 1px solid rgba(0, 210, 255, 0.2) !important;
@@ -221,7 +225,17 @@ st.markdown("""
         transition: all 0.3s ease !important;
         box-shadow: 0 0 8px rgba(0, 210, 255, 0.05) !important;
     }
+    div[data-testid="stTabs"] button p,
+    button[data-testid="stTab"] p {
+        color: inherit !important;
+        font-family: inherit !important;
+        font-weight: inherit !important;
+        font-size: inherit !important;
+    }
     
+    div[data-testid="stTabs"] button:hover,
+    div[data-testid="stTabs"] [role="tab"]:hover,
+    button[data-testid="stTab"]:hover,
     div[data-baseweb="tab-list"] button:hover {
         border-color: #00D2FF !important;
         color: #00D2FF !important;
@@ -229,6 +243,9 @@ st.markdown("""
         transform: translateY(-2px) !important;
     }
     
+    div[data-testid="stTabs"] button[aria-selected="true"],
+    div[data-testid="stTabs"] [role="tab"][aria-selected="true"],
+    button[data-testid="stTab"][aria-selected="true"],
     div[data-baseweb="tab-list"] button[aria-selected="true"] {
         background-color: #0d1e36 !important;
         border-color: #00D2FF !important;
@@ -237,7 +254,8 @@ st.markdown("""
         text-shadow: 0 0 8px rgba(0, 210, 255, 0.5) !important;
     }
     
-    div[data-baseweb="tab-highlight"] {
+    div[data-baseweb="tab-highlight"],
+    div[data-testid="stTabs"] [role="tablist"] div[style*="background-color"] {
         background-color: transparent !important;
     }
 

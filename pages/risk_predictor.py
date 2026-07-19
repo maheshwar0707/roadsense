@@ -199,10 +199,12 @@ st.markdown(f"""
 </div>
 """, unsafe_allow_html=True)
 
+# Compute dynamic dataset path based on project root
+csv_path = os.path.join(parent_dir, "data", "accident_records_extraordinary.csv")
+
 # Function to load options dynamically with cache invalidation on file change
 @st.cache_data
 def get_unique_options(file_mtime):
-    csv_path = r"C:\Users\Maheshwar\roadaccident sense\roadsense-AI\data\accident_records_extraordinary.csv"
     try:
         df = pd.read_csv(csv_path)
         options = {
@@ -231,7 +233,6 @@ def get_unique_options(file_mtime):
         }
     return options
 
-csv_path = r"C:\Users\Maheshwar\roadaccident sense\roadsense-AI\data\accident_records_extraordinary.csv"
 file_mtime = os.path.getmtime(csv_path) if os.path.exists(csv_path) else 0
 opts = get_unique_options(file_mtime)
 
@@ -254,7 +255,6 @@ with param_col1:
         
         # Filter cities dynamically based on selected state
         try:
-            csv_path = r"C:\Users\Maheshwar\roadaccident sense\roadsense-AI\data\accident_records_extraordinary.csv"
             df_raw = pd.read_csv(csv_path)
             cities_in_state = sorted(df_raw[df_raw['State'] == selected_state]['City'].dropna().unique().tolist())
             if not cities_in_state:
@@ -337,7 +337,7 @@ if run_sim:
 
     # 2. Run prediction using classifier
     try:
-        model_save_path = r"C:\Users\Maheshwar\roadaccident sense\roadsense-AI\models\risk_model_individual.pkl"
+        model_save_path = os.path.join(parent_dir, "models", "risk_model_individual.pkl")
         model_pkg = joblib.load(model_save_path)
         model = model_pkg['model']
         encoders = model_pkg['encoders']
