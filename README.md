@@ -1,5 +1,10 @@
 # ROADSENSE: Intelligent Road Safety Analytics Platform
 
+# ROADSENSE: Intelligent Road Safety Analytics Platform
+
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://roadsense-mahesh.streamlit.app/)
+
+
 ROADSENSE is a next-generation predictive traffic intelligence system that transforms reactive traffic accident analysis into a proactive, preventative road safety dashboard. By leveraging spatial density clustering, machine learning, and explainable AI models, ROADSENSE helps municipal authorities and citizens detect danger areas, predict accident risks under custom weather/light conditions, and understand the underlying feature contributions.
 
 ---
