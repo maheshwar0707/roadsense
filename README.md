@@ -1,6 +1,5 @@
 # ROADSENSE: Intelligent Road Safety Analytics Platform
 
-# ROADSENSE: Intelligent Road Safety Analytics Platform
 
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://roadsense-mahesh.streamlit.app/)
 
