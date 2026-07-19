@@ -5,3 +5,7 @@ __pycache__/
 *.log
 .env
 .DS_Store
+venv/
+.venv/
+env/
+.vscode/
