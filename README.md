@@ -1,6 +1,6 @@
-# RoadSense AI: Intelligent Road Safety Analytics Platform
+# ROADSENSE: Intelligent Road Safety Analytics Platform
 
-RoadSense AI is a next-generation predictive traffic intelligence system that transforms reactive traffic accident analysis into a proactive, preventative road safety dashboard. By leveraging spatial density clustering, machine learning, and explainable AI models, RoadSense AI helps municipal authorities and citizens detect danger areas, predict accident risks under custom weather/light conditions, and understand the underlying feature contributions.
+ROADSENSE is a next-generation predictive traffic intelligence system that transforms reactive traffic accident analysis into a proactive, preventative road safety dashboard. By leveraging spatial density clustering, machine learning, and explainable AI models, ROADSENSE helps municipal authorities and citizens detect danger areas, predict accident risks under custom weather/light conditions, and understand the underlying feature contributions.
 
 ---
 
@@ -16,13 +16,28 @@ RoadSense AI is a next-generation predictive traffic intelligence system that tr
 ## 📁 System Architecture
 
 ```text
-RoadSense-AI/
+ROADSENSE/
 ├── .streamlit/              # Streamlit configuration parameters (config.toml)
 ├── data/                    # Unified dataset registry
-│   ├── Accidents.csv        # Primary accidents dataset
-│   ├── Vehicles.csv         # Primary vehicles dataset
-│   ├── Casualties.csv       # Primary casualties dataset
-│   └── *.csv                # Mapped MoRTH India datasets (Violation, Road User, Hotspots, Stats)
+│   ├── Accidents.csv        # Primary accidents dataset (UK raw records)
+│   ├── Vehicles.csv         # Primary vehicles dataset (UK raw records)
+│   ├── Casualties.csv       # Primary casualties dataset (UK raw records)
+│   ├── absence_of_safety_devices_2024.csv           # MoRTH India safety device absence stats
+│   ├── accident_rate_registered_vehicles_2024.csv   # MoRTH India registration vs accident rates
+│   ├── accident_records_extraordinary.csv           # Indian simulated accident records used in simulator
+│   ├── crash_fatalities_by_road_user_2024.csv       # Fatalities by road user category (pedestrians, bikes)
+│   ├── india_historical_national_stats.csv          # Indian historical national accident stats
+│   ├── india_severity_projections_2005_2030.csv     # MoRTH severity projections (2005 - 2030)
+│   ├── india_state_hotspots_2025.csv                # Indian top 10 accident hotspots directory
+│   ├── india_state_road_stats_2019_2024.csv         # Indian states road safety performance indices
+│   ├── large_cities_road_stats_2024.csv             # Metropolitan road safety statistics
+│   ├── tn_collision_causes_2013.csv                 # Tamil Nadu collision causes statistics
+│   ├── tn_historical_collisions.csv                 # Tamil Nadu historical collision statistics
+│   ├── tn_road_type_share_2013.csv                  # Tamil Nadu road type distribution
+│   ├── tn_vehicle_share_2013.csv                    # Tamil Nadu vehicle category distribution
+│   ├── type_of_collision_2024.csv                   # MoRTH type of collision classifications
+│   ├── type_of_license_2024.csv                     # MoRTH driver licensing accident shares
+│   └── type_of_violation_2024.csv                   # MoRTH traffic violation accident shares
 ├── models/                  # Saved model serializations
 │   ├── risk_model.pkl       # General accident risk model (SHAP explainer)
 │   └── risk_model_individual.pkl # Indian simulator prediction model (Random Forest)
@@ -77,7 +92,7 @@ streamlit run app.py
 
 ## 🛡️ Preventative Safety Mindset
 
-RoadSense AI shifts safety policy from **mitigation** to **prevention**:
+ROADSENSE shifts safety policy from **mitigation** to **prevention**:
 * **Predictive Simulation**: Safety planners can simulate high-risk environments (e.g., heavy rain + night + highway speeds) to anticipate severity index hikes and dispatch patrols.
 * **Hotspot Mitigation**: Identified DBSCAN high-density zones indicate structural road layout changes (e.g. requiring a roundabout, traffic signals, or speed breakers) rather than driver errors alone.
 * **AI Transparency**: Explainable feature deviation reports justify policy adjustments, speed limit reductions, and safety audits with data-backed reasoning.
